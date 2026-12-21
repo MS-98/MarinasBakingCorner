@@ -6,7 +6,8 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import path from 'node:path';
 
 const B = '/MarinasBakingCorner/';
-const API = 'http://localhost:8787';
+// E2E_API_URL: the separate Cloudflare TEST Worker (see worker/cloud-test.mjs). Default: the local one.
+const API = process.env.E2E_API_URL ?? 'http://localhost:8787';
 const SECRET = 'E2E-PRIVATE-COMMENT-91c2';
 
 test.describe.configure({ mode: 'serial' });

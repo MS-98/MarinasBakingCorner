@@ -13,7 +13,7 @@ const out = path.join('private', `votes-backup-${day}.sql`);
 mkdirSync(path.join(root, 'private'), { recursive: true });
 execFileSync(
   wrangler,
-  ['d1', 'export', 'mbc-votes', '--remote', '--config', 'worker/wrangler.jsonc', '--output', out],
+  ['d1', 'export', 'mbc-votes', '--remote', '--env', '', '--config', 'worker/wrangler.jsonc', '--output', out],
   { cwd: root, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, stdio: 'inherit' },
 );
 console.log(`Backup saved to ${out}`);

@@ -7,7 +7,7 @@ GitHub Pages; votes and private comments go to a small free Cloudflare Worker wi
 **Website:** https://MS-98.github.io/MarinasBakingCorner/ (printed on the QR codes, so it must not change)
 
 **Status:** preliminary version. The sweets and recipes are still placeholders (a "Demo" banner shows
-this), and the voting page says "Voting isn't open yet" until the voting backend is connected.
+this), and the voting page says "Voting isn't open yet" until voting is opened (`docs/DEPLOYMENT.md`, section 3).
 
 > **This folder, `~/MarinasBakingCorner-site`, is the one to work in.** Make every recipe, photo,
 > illustration, translation and fix here, then commit and `git push`: that updates the live site.
@@ -68,6 +68,8 @@ Votes are kept in `.wrangler/dev-state/` (never uploaded). Start again from an e
 | `npm run test:all` | All of the above |
 | `npm run export:comments` | Owner only: private comments from the **live** database → `private/comments-….csv` |
 | `npm run export:comments:local` | The same, from the local development database |
+| `npm run check:production` | Owner only: is voting open or closed, and how many votes are stored (writes nothing) |
+| `npm run test:cloud -- <test address>` | Checks on the separate Cloudflare **test** Worker (see `docs/DEPLOYMENT.md`, section 3) |
 | `npm run backup:db` | Owner only: full backup of the live database → `private/votes-backup-….sql` |
 
 The test commands start their own servers on ports 4322 and 8787: stop `npm run worker:dev` first.

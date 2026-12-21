@@ -1,97 +1,128 @@
 # Deployment, live checks, rollback and QR code
 
-The website is published first, with "Voting isn't open yet" on the voting page (section 2). The
-voting backend (section 1) is connected later. Everything stays on free plans: **never add a payment
-method, and never switch to "Workers Paid".**
+The website and the voting backend are both live, and **voting is closed** until it is opened on
+purpose (section 3). Everything stays on free plans.
+
+---
+
+## 0. Current state (set up December 2026)
+
+| | Address | Database | Voting |
+|---|---|---|---|
+| Website | https://MS-98.github.io/MarinasBakingCorner/ | | shows "Voting isn't open yet" |
+| Real Worker | `https://mbc-votes.marinas-baking-corner.workers.dev` | `mbc-votes` | **closed** |
+| Test Worker | `https://mbc-votes-test.marinas-baking-corner.workers.dev` | `mbc-votes-test` | closed (opened only while testing) |
+
+Voting is controlled by **two switches**, and both must be on before guests can vote:
+
+| Switch | Where | Off (now) | On |
+|---|---|---|---|
+| Worker | `"VOTING_OPEN"` in `worker/wrangler.jsonc`, then `npx wrangler deploy` | every vote refused ("voting closed") | votes accepted |
+| Website | GitHub repository variable `VOTING_OPEN` | "Voting isn't open yet", no form | the voting form |
+
+The repository variable `PUBLIC_API_URL` only tells the website where the Worker is. **On its own it
+does not open voting.**
+
+The Cloudflare account is on the free plan: **never add a payment method, and never switch to
+"Workers Paid".** Each Worker has its own secret `IP_HASH_SALT`; it is already set and never needs
+to be typed again.
 
 Commands are run in a terminal in the project folder (VS Code: **Terminal → New Terminal**).
-`npx wrangler …` uses the copy of Wrangler already installed in the project.
+`npx wrangler …` uses the copy of Wrangler already installed in the project. Log in once with
+`npx wrangler login` and check the account with `npx wrangler whoami`. `--env ""` means the real
+Worker, `--env test` the test one.
 
 ---
 
-## 0. Before opening voting
+## 1. Check the real database (any time, writes nothing)
 
-- [ ] A free **Cloudflare** account (cloudflare.com, "Sign up"). No card is needed for Workers Free.
-- [ ] Final sweets and approved Armenian text in place (see `docs/CONTENT_GUIDE.md`). Check with:
-      ```bash
-      grep -rn "demo: true\|\"demo\": true" src/ || echo "No demo content left"
-      ```
-- [ ] Everything passes locally:
-      ```bash
-      npm run test:all
-      ```
+```bash
+npm run check:production
+```
 
----
+It ends with, for example, `Voting: CLOSED. Stored: 0 vote(s), 0 answer(s), 0 comment(s).` and checks
+that the public totals match the database and that no public address gives away comments. It never
+sends a vote that could be stored, so it is safe while voting is open too.
 
-## 1. Voting backend (Cloudflare Worker + D1)
-
-1. **Log in** (opens the browser):
-   ```bash
-   npx wrangler login
-   npx wrangler whoami          # shows the account you are logged in to
-   ```
-2. **Create the database**:
-   ```bash
-   npx wrangler d1 create mbc-votes
-   ```
-   It prints a `database_id` (a long code). If it offers to add the binding to the config, answer **no**.
-   Copy the id into `worker/wrangler.jsonc`, replacing `00000000-0000-0000-0000-000000000000`.
-3. **Set the website address** in `worker/wrangler.jsonc`: replace
-   `https://YOUR-GITHUB-USERNAME.github.io` with `https://ms-98.github.io` (nothing after it).
-4. **Create the tables** in the live database:
-   ```bash
-   npx wrangler d1 migrations apply mbc-votes --remote --config worker/wrangler.jsonc
-   ```
-5. **Publish the Worker**:
-   ```bash
-   npx wrangler deploy --config worker/wrangler.jsonc
-   ```
-   The first time, Cloudflare may ask you to choose a free `workers.dev` subdomain. The command ends
-   by printing the Worker's address, e.g. `https://mbc-votes.<subdomain>.workers.dev`. Write it down.
-6. **Set the one secret** (a random value used to anonymise IP addresses for the rate limit):
-   ```bash
-   node -e "console.log(crypto.randomUUID() + crypto.randomUUID())"     # prints a random value
-   npx wrangler secret put IP_HASH_SALT --config worker/wrangler.jsonc  # paste it when asked
-   ```
-   Don't save the value anywhere else; it never needs to be typed again. Until this step is done,
-   the Worker safely refuses votes.
-7. **Check it** in the browser: open `https://mbc-votes.<subdomain>.workers.dev/api/results`.
-   You should see `"totalRespondents":0`.
-8. Commit the two changed lines in `worker/wrangler.jsonc` (database id and website address). They
-   are not secret.
-
-## 2. Website (GitHub Pages)
+## 2. Website settings on GitHub
 
 The site belongs to the personal GitHub account **MS-98**: https://github.com/MS-98/MarinasBakingCorner.
 Never rename the repository or the account, make the repository private, or add a custom domain: the
 printed QR codes depend on the address `https://MS-98.github.io/MarinasBakingCorner/`.
 
-**First publication**
-1. On github.com, signed in as **MS-98**, create an empty **public** repository `MarinasBakingCorner`
-   (no README, licence or .gitignore).
-2. Push from `~/MarinasBakingCorner-site`, always through the `github-ms98` SSH shortcut:
+Push from `~/MarinasBakingCorner-site`, always through the `github-ms98` SSH shortcut:
+```bash
+ssh -T git@github-ms98        # must say "Hi MS-98!"
+git remote -v                 # must show only git@github-ms98:MS-98/MarinasBakingCorner.git
+git push
+```
+The live site updates a few minutes after each push.
+
+**Repository variables** (github.com, signed in as MS-98: the repository → **Settings → Secrets and
+variables → Actions → Variables** tab). They are not secret.
+
+| Name | Value |
+|---|---|
+| `PUBLIC_API_URL` | `https://mbc-votes.marinas-baking-corner.workers.dev` (no slash at the end) |
+| `VOTING_OPEN` | only when opening voting (section 3): `true` |
+
+**After changing a variable,** publish again: **Actions → Deploy to GitHub Pages → Run workflow →
+Run workflow** (branch `main`). Do **not** use "Re-run" on a run from before 22 December 2026: those
+runs use the old workflow, which showed the form as soon as `PUBLIC_API_URL` existed.
+
+In the run's log, the step **Check the voting setting** says either
+`VOTING CLOSED on the website` or `VOTING OPEN on the website`.
+
+## 3. Opening voting
+
+Only when the final eight sweets, their illustrations and the Armenian text are in place and approved.
+
+1. **Content check.** No demo content is left, and everything passes locally:
    ```bash
-   ssh -T git@github-ms98        # must say "Hi MS-98!"
-   git remote -v                 # must show only git@github-ms98:MS-98/MarinasBakingCorner.git
-   git push -u origin main
+   grep -rn "demo: true\|\"demo\": true" src/ || echo "No demo content left"
+   npm run test:all
    ```
-3. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**. If the first
-   run in the **Actions** tab failed because this was not set yet, choose **Re-run all jobs**.
+2. **Rehearse on the test Worker** (separate database; real votes are never touched). It must be
+   redeployed so it has the final sweets:
+   ```bash
+   npx wrangler deploy --config worker/wrangler.jsonc --env test --var VOTING_OPEN:true
+   npm run test:cloud -- https://mbc-votes-test.marinas-baking-corner.workers.dev
+   E2E_API_URL=https://mbc-votes-test.marinas-baking-corner.workers.dev npx playwright test --config playwright.api.config.ts
+   npx wrangler deploy --config worker/wrangler.jsonc --env test        # closes the test Worker again
+   ```
+   Every line must say PASS / passed. `test:cloud` empties the test database before and after;
+   the browser test adds a few votes to it, which is harmless.
+3. **Real database is empty:** `npm run check:production` → `Voting: CLOSED. Stored: 0 vote(s)…`
+4. **Open the Worker:** in `worker/wrangler.jsonc` change `"VOTING_OPEN": "false"` to `"true"`, then
+   ```bash
+   npx wrangler deploy --config worker/wrangler.jsonc --env ""
+   npm run check:production       # must now say Voting: OPEN
+   ```
+   This also gives the Worker the final sweets. Commit and push the changed file.
+5. **Open the website:** add the repository variable `VOTING_OPEN` = `true` (section 2), then
+   **Run workflow**. The log must say `VOTING OPEN on the website`.
+6. Do the live-site test (section 4), including deleting the test votes, **before** giving out any
+   QR code.
 
-**Later updates:** commit, then `git push`. The live site updates in a few minutes.
+## 3a. Closing voting (after the event, or quickly in an emergency)
 
-**Opening voting** (after section 1):
-1. **Settings → Secrets and variables → Actions → Variables tab → New repository variable**: name
-   `PUBLIC_API_URL`, value the Worker address from step 1.5 (`https://…workers.dev`, no trailing slash).
-2. **Actions** tab → latest "Deploy to GitHub Pages" → **Re-run all jobs**. The voting form now replaces
-   the "Voting isn't open yet" message. The demo voting is never published.
+1. In `worker/wrangler.jsonc` set `"VOTING_OPEN": "false"`, then
+   ```bash
+   npx wrangler deploy --config worker/wrangler.jsonc --env ""
+   npm run check:production       # must say Voting: CLOSED
+   ```
+   From that moment every new vote is refused, and guests see "Voting has closed". Results stay
+   visible. Commit and push the file.
+2. Leave the website's `VOTING_OPEN` variable as it is, so guests can still see the results.
+   (Removing it brings back "Voting isn't open yet" on the voting and results pages.)
+3. Then export and back up (section 6).
 
-## 3. Live-site test checklist (before giving guests the QR codes)
+## 4. Live-site test checklist (before giving guests the QR codes)
 
 - [ ] In the **Actions** log, the step "Check the voting setting" shows
-      `Voting API: https://mbc-votes.…workers.dev`.
+      `Voting API: https://mbc-votes.marinas-baking-corner.workers.dev` and `VOTING OPEN on the website`.
 
-Use a test QR code (section 4, printed on ordinary paper or shown on a screen) with **an iPhone in
+Use a test QR code (section 5, printed on ordinary paper or shown on a screen) with **an iPhone in
 Safari** and **an Android phone in Chrome**:
 
 - [ ] The QR code opens the language choice; choosing a language opens the homepage.
@@ -104,22 +135,22 @@ Safari** and **an Android phone in Chrome**:
 - [ ] Turn on airplane mode, try to send: a friendly "could not be sent" message and **Try again**.
 - [ ] Privacy check from a computer:
       ```bash
-      curl -s https://mbc-votes.<subdomain>.workers.dev/api/results      # totals only
-      curl -s -o /dev/null -w "%{http_code}\n" https://mbc-votes.<subdomain>.workers.dev/api/feedback  # 404
+      curl -s https://mbc-votes.marinas-baking-corner.workers.dev/api/results      # totals only
+      curl -s -o /dev/null -w "%{http_code}\n" https://mbc-votes.marinas-baking-corner.workers.dev/api/feedback  # 404
       ```
 - [ ] Export works: `npm run export:comments` creates `private/comments-….csv` with your test
       comment; open it in Excel/Numbers and check the Armenian letters.
 - [ ] **Delete the test votes** so the real count starts at zero:
       ```bash
-      npx wrangler d1 execute mbc-votes --remote --config worker/wrangler.jsonc --command "DELETE FROM feedback; DELETE FROM choices; DELETE FROM submissions;"
+      npx wrangler d1 execute mbc-votes --remote --env "" --config worker/wrangler.jsonc --command "DELETE FROM feedback; DELETE FROM choices; DELETE FROM submissions;"
       ```
-      Then check `/api/results` shows 0 again. On the test phones, clear the site's data (or use a
+      Then `npm run check:production` must say `Stored: 0 vote(s)`. On the test phones, clear the site's data (or use a
       private window) so they see the locked results page like any new guest.
 
-## 4. Printing the QR code
+## 5. Printing the QR code
 
 The address is permanent, so the codes can be printed before voting opens. Don't hand them out
-until section 3 has passed.
+until section 4 has passed.
 
 1. Use exactly `https://MS-98.github.io/MarinasBakingCorner/` (the capital letters after `.io/` matter).
 2. The finished files are kept in `~/Downloads/`. Avoid "dynamic QR" services that redirect through their
@@ -127,31 +158,32 @@ until section 3 has passed.
 3. Print it at least **3 × 3 cm**, dark on a light background, with a white margin around it.
 4. Scan the printed copy with two different phones before printing the whole batch.
 
-## 5. During and after the event
+## 6. During and after the event
 
 - **Read comments**: `npm run export:comments` (logged in with `npx wrangler login`). The file goes
   to `private/`, which is never uploaded. Open it with Excel/Numbers/LibreOffice.
 - **Full backup** (votes and comments): `npm run backup:db` → `private/votes-backup-<date>.sql`.
   Do this before deleting anything, and keep the file private.
-- **Close voting**: in `worker/wrangler.jsonc` set `"VOTING_OPEN": "false"`, then
-  `npx wrangler deploy --config worker/wrangler.jsonc`. Results stay visible; new votes get a polite
-  "Voting has closed" message.
+- **Close voting**: section 3a.
 - **Optional clean-up**: after exporting, delete the comments from the live database:
   ```bash
-  npx wrangler d1 execute mbc-votes --remote --config worker/wrangler.jsonc --command "DELETE FROM feedback;"
+  npx wrangler d1 execute mbc-votes --remote --env "" --config worker/wrangler.jsonc --command "DELETE FROM feedback;"
   ```
+- **Remove the test Worker** once it is no longer needed (after the final acceptance test):
+  `npx wrangler delete --config worker/wrangler.jsonc --env test`, then `npx wrangler d1 delete mbc-votes-test`.
 - **Changed `src/data/awards.json`?** Push the site *and* run
-  `npx wrangler deploy --config worker/wrangler.jsonc`, so both use the same sweets and questions.
+  `npx wrangler deploy --config worker/wrangler.jsonc --env ""`, so both use the same sweets and questions.
+  `npm run check:production` confirms both use the same event.
 - **Free-plan limits** (100,000 Worker requests a day; D1 5 million rows read / 100,000 written a
   day) are far above what a family vote needs. If a limit were ever reached, requests fail for the
   rest of the day; nothing is charged.
 
-## 6. Rollback and recovery
+## 7. Rollback and recovery
 
 | Problem | What to do |
 |---|---|
-| A website change broke a page | `git revert <commit>` then `git push`. Or in **Actions**, open the last good "Deploy to GitHub Pages" run and choose **Re-run all jobs**. |
-| A Worker change broke voting | `npx wrangler deployments list --config worker/wrangler.jsonc`, then `npx wrangler rollback --config worker/wrangler.jsonc` (goes back to the previous version). |
-| Votes were deleted or damaged by mistake | D1 keeps 7 days of history on the free plan: `npx wrangler d1 time-travel restore mbc-votes --timestamp 2027-01-02T18:00:00Z --config worker/wrangler.jsonc` (a time before the mistake, in UTC). Older than 7 days: the `private/votes-backup-<date>.sql` file can be loaded into a new, empty database with `npx wrangler d1 execute <new-db> --remote --file …` (ask for help: the Worker config then needs the new database id). |
-| Spam votes | Close voting (section 5), export and back up, then remove the bad rows with help, using the times in the export. |
-| Need to stop everything quickly | Close voting (section 5). The website and results keep working. |
+| A website change broke a page | `git revert <commit>` then `git push`. Or in **Actions**, open the last good "Deploy to GitHub Pages" run (from 22 December 2026 or later) and choose **Re-run all jobs**. |
+| A Worker change broke voting | `npx wrangler deployments list --config worker/wrangler.jsonc --env ""`, then `npx wrangler rollback --config worker/wrangler.jsonc --env ""` (goes back to the previous version). |
+| Votes were deleted or damaged by mistake | D1 keeps 7 days of history on the free plan: `npx wrangler d1 time-travel restore mbc-votes --timestamp 2027-01-02T18:00:00Z --env "" --config worker/wrangler.jsonc` (a time before the mistake, in UTC). Older than 7 days: the `private/votes-backup-<date>.sql` file can be loaded into a new, empty database with `npx wrangler d1 execute <new-db> --remote --file …` (ask for help: the Worker config then needs the new database id). |
+| Spam votes | Close voting (section 3a), export and back up, then remove the bad rows with help, using the times in the export. |
+| Need to stop everything quickly | Close voting (section 3a). The website and results keep working. |

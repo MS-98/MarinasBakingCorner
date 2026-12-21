@@ -1,7 +1,7 @@
 ---
-// Shown on the voting and results pages while the site is published without a voting backend.
-// Built only when PUBLIC_VOTING_NOT_OPEN is "true" (set by the deploy workflow until the
-// PUBLIC_API_URL repository variable exists). Same look as the locked results panel.
+// Shown on the voting and results pages until voting is opened.
+// Built only when PUBLIC_VOTING_NOT_OPEN is "true" (set by the deploy workflow unless the
+// repository variables VOTING_OPEN = "true" and PUBLIC_API_URL are both set). Same look as the locked results panel.
 import Icon from './Icon.astro';
 import { ui, type Lang } from '../i18n/ui';
 

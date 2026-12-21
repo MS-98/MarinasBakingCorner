@@ -2,6 +2,7 @@
 //
 //   npm run export:comments            from the live database (needs `npx wrangler login` first)
 //   npm run export:comments:local      from the local development database
+//   npm run export:comments -- --test  from the separate Cloudflare test database
 //
 // Options: --local, --state DIR (local database folder, default .wrangler/dev-state),
 //          --event ID (an earlier event, e.g. nor-tari-2027; default: the eventId in awards.json),
@@ -23,6 +24,7 @@ const option = (name, fallback) => {
   return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
 };
 const local = args.includes('--local');
+const test = !local && args.includes('--test');
 
 const awards = JSON.parse(readFileSync(path.join(root, 'src/data/awards.json'), 'utf8'));
 const sweetOrder = new Map(awards.sweets.map((s, i) => [s.id, i]));
@@ -41,13 +43,13 @@ const sql = `SELECT s.id AS submission, s.created_at AS created, s.lang AS lang,
 const wrangler = path.join(root, 'node_modules', '.bin', process.platform === 'win32' ? 'wrangler.cmd' : 'wrangler');
 const target = local
   ? ['--local', '--persist-to', path.resolve(root, option('--state', '.wrangler/dev-state'))]
-  : ['--remote'];
+  : ['--remote', '--env', test ? 'test' : ''];
 
 let output;
 try {
   output = execFileSync(
     wrangler,
-    ['d1', 'execute', 'mbc-votes', ...target, '--config', path.join(root, 'worker/wrangler.jsonc'), '--json', '--command', sql],
+    ['d1', 'execute', test ? 'mbc-votes-test' : 'mbc-votes', ...target, '--config', path.join(root, 'worker/wrangler.jsonc'), '--json', '--command', sql],
     { cwd: root, env: { ...process.env, WRANGLER_SEND_METRICS: 'false' }, maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] },
   ).toString('utf8');
 } catch (err) {
@@ -87,7 +89,7 @@ const lines = [header, ...rows.map((r) => {
 
 const now = new Date();
 const stamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}`;
-const out = path.resolve(root, option('--out', `private/comments-${stamp}.csv`));
+const out = path.resolve(root, option('--out', `private/${test ? 'TEST-' : ''}comments-${stamp}.csv`));
 mkdirSync(path.dirname(out), { recursive: true });
 writeFileSync(out, `﻿${lines.join('\r\n')}\r\n`, { encoding: 'utf8', mode: 0o600 });
 

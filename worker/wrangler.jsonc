@@ -7,6 +7,8 @@
   "main": "src/index.ts",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
+  // No extra public addresses for individual versions.
+  "preview_urls": false,
   "send_metrics": false,
   "observability": { "enabled": false },
   "d1_databases": [
@@ -15,17 +17,37 @@
       "database_name": "mbc-votes",
       // Replace with the id printed by `npx wrangler d1 create mbc-votes` before deploying.
       // The placeholder is fine for local development.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "e23e2f8d-c7f0-4441-8772-9858d2c8d98d",
       "migrations_dir": "migrations"
     }
   ],
   "vars": {
-    // The website's origin (scheme + host, no path). Replace YOUR-GITHUB-USERNAME before deploying.
-    // Several origins may be listed, separated by commas.
-    "ALLOWED_ORIGINS": "https://YOUR-GITHUB-USERNAME.github.io",
-    // Set to "false" and redeploy to close voting. Results stay visible.
-    "VOTING_OPEN": "true",
+    // The website's origin (scheme + host, no path). Several may be listed, separated by commas.
+    "ALLOWED_ORIGINS": "https://ms-98.github.io",
+    // "false" refuses every vote; totals stay readable. Change to "true" and redeploy only when
+    // following "Opening voting" in docs/DEPLOYMENT.md.
+    "VOTING_OPEN": "false",
     // Submissions accepted per hour from one network (relatives on the same Wi-Fi share one address).
     "RATE_LIMIT_PER_HOUR": "30"
+  },
+  "env": {
+    // Separate Worker (mbc-votes-test) and separate database for checks on Cloudflare. It never
+    // touches the real votes, and it refuses requests from the public website. Closed by default:
+    // opened only while testing, with `--var VOTING_OPEN:true` (see docs/DEPLOYMENT.md).
+    "test": {
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "mbc-votes-test",
+          "database_id": "a1f1ef5e-7ac3-4b0d-bb47-be2964b7047d",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "vars": {
+        "ALLOWED_ORIGINS": "http://localhost:4322",
+        "VOTING_OPEN": "false",
+        "RATE_LIMIT_PER_HOUR": "30"
+      }
+    }
   }
 }

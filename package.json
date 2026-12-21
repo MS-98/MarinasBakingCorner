@@ -12,6 +12,8 @@
     "test": "playwright test",
     "test:worker": "node worker/smoke-test.mjs",
     "test:e2e": "playwright test --config playwright.api.config.ts",
+    "test:cloud": "node worker/cloud-test.mjs",
+    "check:production": "node scripts/check-production.mjs",
     "test:all": "tsc -p worker && npm test && npm run test:worker && npm run test:e2e",
     "export:comments": "node scripts/export-comments.mjs",
     "export:comments:local": "node scripts/export-comments.mjs --local",

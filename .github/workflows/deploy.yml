@@ -27,17 +27,23 @@ jobs:
       # The voting Worker's address, e.g. https://mbc-votes.<subdomain>.workers.dev
       # (repository Settings → Secrets and variables → Actions → Variables). Not a secret.
       PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
-      # Until that variable exists, the site says "Voting isn't open yet" instead of showing the form.
-      PUBLIC_VOTING_NOT_OPEN: ${{ vars.PUBLIC_API_URL == '' }}
+      # The site says "Voting isn't open yet" unless the repository variable VOTING_OPEN is exactly
+      # "true" AND the address above is set. Setting the address alone does not open voting.
+      PUBLIC_VOTING_NOT_OPEN: ${{ vars.VOTING_OPEN != 'true' || vars.PUBLIC_API_URL == '' }}
     steps:
       # Never publish the browser-only demo voting: real votes and comments would be lost.
-      # Either the real voting address is set, or voting is shown as not open yet.
+      # The form is published only with the real voting address; otherwise voting is shown as not open.
       - name: Check the voting setting
         run: |
           case "$PUBLIC_API_URL" in
             "") [ "$PUBLIC_VOTING_NOT_OPEN" = "true" ] || exit 1
                 echo "::notice::PUBLIC_API_URL is not set: publishing with \"Voting isn't open yet\"." ;;
-            https://*) echo "Voting API: $PUBLIC_API_URL" ;;
+            https://*) echo "Voting API: $PUBLIC_API_URL"
+                if [ "$PUBLIC_VOTING_NOT_OPEN" = "true" ]; then
+                  echo "::notice::VOTING CLOSED on the website: publishing with \"Voting isn't open yet\"."
+                else
+                  echo "::notice::VOTING OPEN on the website: publishing the voting form."
+                fi ;;
             *) echo "::error::PUBLIC_API_URL must be the Worker's https:// address (see docs/DEPLOYMENT.md)."; exit 1 ;;
           esac
       - uses: actions/checkout@v7
