@@ -1,0 +1,80 @@
+/* Design tokens: one palette, type scale and spacing system for the whole site.
+   Change colours here; components only refer to these variables. */
+:root {
+  /* Plum / purple: homepage, recipe header band */
+  --plum-950: #24142f;
+  --plum-900: #2e1a3d;
+  --plum-800: #3f2150;
+  --plum-700: #4c2d66;
+  --purple-600: #65418a;
+  --purple-200: #ddd0ee;
+
+  /* Indigo / sapphire: awards and results */
+  --indigo-900: #23275a;
+  --indigo-800: #2b3069;
+  --indigo-700: #383f82;
+  --sapphire-600: #3e5bab;
+  --sapphire-500: #4f6cc0;
+  --sapphire-300: #aabdf2;
+
+  /* Burgundy / rose / pink: gift box, recipe card, buttons, accents */
+  --burgundy-800: #561c3a;
+  --burgundy-700: #70264b;
+  --burgundy-600: #86305b;
+  --rose-700: #9d3860;
+  --rose-600: #b4446e;
+  --pink-300: #f2a7c3;
+  --pink-200: #f8d1df;
+
+  /* Light reading area */
+  --paper: #fcf7fd;
+  --white: #ffffff;
+  --lavender-50: #f5f0fa;
+  --lavender-100: #ece4f4;
+  --line: #e1d7ec;
+  --ink: #2b1f36;
+  --ink-muted: #5e5068;
+  --plum-text: #5b2d7c;
+
+  /* Text and surfaces on dark backgrounds */
+  --on-dark: #f8f2f9;
+  --on-dark-muted: #d6cae3;
+  --on-dark-line: rgb(255 255 255 / 0.15);
+  --surface-dark: rgb(255 255 255 / 0.06);
+  --surface-dark-2: rgb(255 255 255 / 0.1);
+
+  /* Focus rings: one colour for dark areas, one for light */
+  --focus-on-dark: #ffd6e6;
+  --focus-on-light: #7a3aa6;
+
+  /* Type */
+  --font: 'Lato', 'Armenian Text', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --leading: 1.6;
+
+  /* Spacing */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4rem;
+
+  /* Shape */
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 22px;
+  --pill: 999px;
+  --shadow-soft: 0 1px 2px rgb(43 31 54 / 0.05), 0 6px 20px rgb(43 31 54 / 0.06);
+  --shadow-lift: 0 18px 40px rgb(18 6 28 / 0.32);
+
+  /* Layout */
+  --wide: 68rem;
+  --reading: 52rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+}

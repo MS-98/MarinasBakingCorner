@@ -1,0 +1,38 @@
+/* Armenian text: Google Sans (SIL Open Font License 1.1), chosen after comparing it with
+   Noto Sans Armenian and Noto Serif Armenian. Its open, rounded humanist shapes sit more
+   naturally next to Lato and look lighter and cleaner than Noto.
+   - Weights: bold and black requests use 600, which matches Lato bold without looking heavy.
+   - size-adjust: a touch smaller, so Armenian and Latin letters line up in size.
+   - unicode-range: only Armenian characters use this font; everything else stays in Lato. */
+@font-face {
+  font-family: 'Armenian Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 450;
+  size-adjust: 96%;
+  src: url('../../node_modules/@fontsource/google-sans/files/google-sans-armenian-400-normal.woff2')
+    format('woff2');
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+
+@font-face {
+  font-family: 'Armenian Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 451 599;
+  size-adjust: 96%;
+  src: url('../../node_modules/@fontsource/google-sans/files/google-sans-armenian-500-normal.woff2')
+    format('woff2');
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}
+
+@font-face {
+  font-family: 'Armenian Text';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600 1000;
+  size-adjust: 96%;
+  src: url('../../node_modules/@fontsource/google-sans/files/google-sans-armenian-600-normal.woff2')
+    format('woff2');
+  unicode-range: U+0530-058F, U+FB13-FB17;
+}

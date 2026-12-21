@@ -1,0 +1,81 @@
+---
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '@fontsource/lato/900.css';
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+import Icon from '../components/Icon.astro';
+import { ui, languages, type Lang } from '../i18n/ui';
+import { href, asset } from '../i18n/paths';
+import { hasDemoSweets } from '../data/awards';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  /** Language-neutral path of this page, e.g. "recipes/biscotti/". Omit on pages outside /en/ and /hy/. */
+  path?: string;
+  theme: 'home' | 'vote' | 'awards' | 'recipes';
+  description?: string;
+  /** Remember this page's language for the next visit to the root URL. */
+  rememberLang?: boolean;
+}
+
+const { lang, title, path, theme, description, rememberLang = true } = Astro.props;
+const t = ui[lang];
+const fullTitle = title === t.siteName ? title : `${title} · ${t.siteName}`;
+const showDemo = hasDemoSweets || (await getCollection('recipes')).some((r) => r.data.demo);
+
+// Content Security Policy for the built site (GitHub Pages cannot send headers).
+// Only the site itself, plus the voting API once it exists, may be contacted.
+const apiOrigin = import.meta.env.PUBLIC_API_URL ? new URL(import.meta.env.PUBLIC_API_URL).origin : '';
+const csp = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data:",
+  "font-src 'self'",
+  `connect-src 'self'${apiOrigin ? ` ${apiOrigin}` : ''}`,
+  "base-uri 'self'",
+  "form-action 'self'",
+  "object-src 'none'",
+].join('; ');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={csp} />}
+    <title>{fullTitle}</title>
+    <meta name="description" content={description ?? t.homeDescription} />
+    <meta name="theme-color" content={{ home: '#632344', vote: '#3e4fad', awards: '#343a80', recipes: '#4a2462' }[theme]} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    {
+      path !== undefined &&
+        languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(href(l, path), Astro.site)} />)
+    }
+    {rememberLang && <script is:inline define:vars={{ lang }}>try{localStorage.setItem('mbc.lang',lang)}catch(e){}</script>}
+    <slot name="head" />
+  </head>
+  <body class={`theme-${theme}`}>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
+    {
+      showDemo && (
+        <div class="demo-banner" role="note">
+          <span class="demo-pill">{t.demoTag}</span>
+          {t.demoBanner}
+        </div>
+      )
+    }
+    <slot />
+    <footer class="site-footer">
+      <p>
+        <span>{t.siteName}</span>
+        <Icon name="heart" />
+        <span>{t.footerNote}</span>
+      </p>
+    </footer>
+  </body>
+</html>

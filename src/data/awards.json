@@ -1,0 +1,135 @@
+{
+  "eventId": "nor-tari-2027",
+  "sweets": [
+    {
+      "id": "pistachio-amaretti",
+      "demo": true,
+      "icon": "sweets/placeholder-1.svg",
+      "name": {
+        "en": "Pistachio Amaretti",
+        "hy": "Պիստակով ամարետի"
+      }
+    },
+    {
+      "id": "basler-brunsli",
+      "demo": true,
+      "icon": "sweets/placeholder-2.svg",
+      "name": {
+        "en": "Basler Brunsli",
+        "hy": "Բազելյան բրունսլի"
+      }
+    },
+    {
+      "id": "linzer",
+      "demo": true,
+      "icon": "sweets/placeholder-3.svg",
+      "name": {
+        "en": "Linzers",
+        "hy": "Լինցեր"
+      }
+    },
+    {
+      "id": "checkerboard",
+      "demo": true,
+      "icon": "sweets/placeholder-4.svg",
+      "name": {
+        "en": "Checkerboard",
+        "hy": "Շախմատաձև թխվածքաբլիթ"
+      }
+    },
+    {
+      "id": "florentines",
+      "demo": true,
+      "icon": "sweets/placeholder-5.svg",
+      "name": {
+        "en": "Florentines",
+        "hy": "Ֆլորենտինա"
+      }
+    },
+    {
+      "id": "gingerbread",
+      "demo": true,
+      "icon": "sweets/placeholder-6.svg",
+      "name": {
+        "en": "Gingerbread",
+        "hy": "Կոճապղպեղով թխվածքաբլիթ"
+      }
+    },
+    {
+      "id": "biscotti",
+      "demo": true,
+      "icon": "sweets/placeholder-7.svg",
+      "name": {
+        "en": "Biscotti",
+        "hy": "Բիսկոտի"
+      }
+    },
+    {
+      "id": "meltaways",
+      "demo": true,
+      "icon": "sweets/placeholder-8.svg",
+      "name": {
+        "en": "Meltaways",
+        "hy": "Հալվող գնդիկներ"
+      }
+    }
+  ],
+  "questions": [
+    {
+      "id": "favorite",
+      "type": "single",
+      "required": false,
+      "podium": true,
+      "title": {
+        "en": "Which sweet did you like the most?",
+        "hy": "Ո՞րն էր ամենալավ քաղցրիկը։"
+      },
+      "hint": {
+        "en": "Choose one.",
+        "hy": "Ընտրեք մեկը։"
+      },
+      "resultTitle": {
+        "en": "Favorite sweet",
+        "hy": "Ամենասիրված քաղցրիկը"
+      },
+      "topLabel": {
+        "en": "Winner",
+        "hy": "Հաղթող"
+      }
+    },
+    {
+      "id": "again",
+      "type": "multi",
+      "required": false,
+      "title": {
+        "en": "Which sweets would you like to receive again?",
+        "hy": "Ո՞ր քաղցրիկներից էլի կուզեիք ստանալ։"
+      },
+      "hint": {
+        "en": "Choose as many as you like.",
+        "hy": "Կարող եք ընտրել որքան ուզեք։"
+      },
+      "resultTitle": {
+        "en": "Wanted again",
+        "hy": "Էլի կուզեին ստանալ"
+      }
+    },
+    {
+      "id": "least",
+      "type": "single",
+      "required": false,
+      "title": {
+        "en": "Which sweet did you like the least?",
+        "hy": "Ո՞ր քաղցրիկն ամենաքիչը դուր եկավ։"
+      },
+      "hint": {
+        "en": "Choose one.",
+        "hy": "Ընտրեք մեկը։"
+      },
+      "resultTitle": {
+        "en": "Liked the least",
+        "hy": "Ամենաքիչը դուր եկավ"
+      }
+    }
+  ]
+}

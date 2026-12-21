@@ -1,0 +1,31 @@
+{
+  "name": "marinas-baking-corner",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:api": "PUBLIC_API_URL=http://localhost:8787 astro dev",
+    "worker:dev": "node scripts/local-worker.mjs",
+    "check": "astro check && tsc -p worker",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "test:worker": "node worker/smoke-test.mjs",
+    "test:e2e": "playwright test --config playwright.api.config.ts",
+    "test:all": "tsc -p worker && npm test && npm run test:worker && npm run test:e2e",
+    "export:comments": "node scripts/export-comments.mjs",
+    "export:comments:local": "node scripts/export-comments.mjs --local",
+    "backup:db": "node scripts/backup-db.mjs"
+  },
+  "dependencies": {
+    "@fontsource/google-sans": "^5.3.5",
+    "@fontsource/lato": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.176.0"
+  }
+}

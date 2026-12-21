@@ -1,0 +1,20 @@
+# DEMO RECIPE: placeholder text only. Replace with the tested recipe.
+demo: true
+collection: nor-tari-2027
+order: 8
+sweetId: meltaways
+title: { en: "Meltaways", hy: "Հալվող գնդիկներ" }
+description: { en: "Demo description. A short introduction to meltaways will go here once the recipe is tested and written up.", hy: "Ցուցադրական նկարագրություն։ Այստեղ կլինի կարճ ներածություն՝ բաղադրատոմսը փորձելուց հետո։" }
+ingredients:
+  - { en: "First ingredient (placeholder)", hy: "Առաջին բաղադրիչ (ժամանակավոր)" }
+  - { en: "Second ingredient (placeholder)", hy: "Երկրորդ բաղադրիչ (ժամանակավոր)" }
+  - { en: "A longer placeholder ingredient line, to show how text wraps on a narrow phone screen", hy: "Ավելի երկար ժամանակավոր տող՝ ցույց տալու համար, թե ինչպես է տեքստը տեղավորվում հեռախոսի նեղ էկրանին" }
+  - { en: "Fourth ingredient (placeholder)", hy: "Չորրորդ բաղադրիչ (ժամանակավոր)" }
+steps:
+  - title: { en: "Placeholder step", hy: "Ժամանակավոր քայլ" }
+    text: { en: "This demo text shows how an instruction looks on the page.", hy: "Այս ցուցադրական տեքստը ցույց է տալիս, թե ինչպես է քայլը երևում էջում։" }
+  - title: { en: "Another step", hy: "Հաջորդ քայլ" }
+    text: { en: "A longer placeholder instruction, so you can see how a step wraps across several lines on a phone. The tested method will replace it.", hy: "Ավելի երկար ժամանակավոր նկարագրություն, որպեսզի երևա, թե ինչպես է քայլը տեղավորվում մի քանի տողում։ Այն կփոխարինվի փորձված եղանակով։" }
+  - text: { en: "A step without a short title, which is also allowed.", hy: "Քայլ առանց վերնագրի, ինչը նույնպես թույլատրելի է։" }
+  - title: { en: "Final step", hy: "Վերջին քայլ" }
+    text: { en: "Placeholder text for the last step.", hy: "Վերջին քայլի ժամանակավոր տեքստը։" }

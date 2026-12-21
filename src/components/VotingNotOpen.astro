@@ -1,0 +1,48 @@
+---
+// Shown on the voting and results pages while the site is published without a voting backend.
+// Built only when PUBLIC_VOTING_NOT_OPEN is "true" (set by the deploy workflow until the
+// PUBLIC_API_URL repository variable exists). Same look as the locked results panel.
+import Icon from './Icon.astro';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const t = ui[Astro.props.lang];
+---
+
+<section class="not-open" aria-labelledby="not-open-title">
+  <Icon name="lock" class="not-open__icon" />
+  <h2 id="not-open-title">{t.votingNotOpenTitle}</h2>
+  <p>{t.votingNotOpenText}</p>
+</section>
+
+<style>
+  .not-open {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-4);
+    max-width: 34rem;
+    margin: var(--s-4) auto 0;
+    padding: var(--s-6) var(--s-5);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-dark);
+    text-align: center;
+  }
+
+  .not-open :global(.not-open__icon) {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--sapphire-300);
+  }
+
+  .not-open h2 {
+    font-size: var(--text-xl);
+  }
+
+  .not-open p {
+    color: var(--on-dark-muted);
+  }
+</style>

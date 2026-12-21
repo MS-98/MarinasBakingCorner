@@ -1,0 +1,381 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LanguageSwitch from '../../components/LanguageSwitch.astro';
+import GiftBox from '../../components/GiftBox.astro';
+import Sparkles from '../../components/Sparkles.astro';
+import Icon from '../../components/Icon.astro';
+import { languages, ui, type Lang } from '../../i18n/ui';
+import { href } from '../../i18n/paths';
+import { awards } from '../../data/awards';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+---
+
+<BaseLayout lang={lang} title={t.siteName} path="" theme="home">
+  <div class="home">
+    <div class="home__top container">
+      <LanguageSwitch lang={lang} path="" />
+    </div>
+
+    <main id="main" class="home__main">
+      <div class="home__intro">
+        <h1 class="home__title">
+          <span>Marina's</span>
+          <span>Baking Corner</span>
+          <Sparkles class="home__sparkles" />
+        </h1>
+        <p class="home__tagline">{t.homeTagline}</p>
+      </div>
+
+      <div class="home__stage">
+        <p class="home__greeting">{t.homeGreeting}</p>
+        <div class="home__hero">
+          <GiftBox label={t.giftBoxLabel} />
+        </div>
+      </div>
+
+      <nav class="home__destinations" aria-label={t.siteNav}>
+        <ul>
+          <li>
+            <a
+              class="dest dest--awards"
+              href={href(lang, 'awards/')}
+              data-voted-href={href(lang, 'results/')}
+              data-voted-text={t.awardsCardVoted}
+              data-event={awards.eventId}
+              id="awards-card"
+            >
+              <span class="dest__icon"><Icon name="trophy" /></span>
+              <span class="dest__body">
+                <span class="dest__title">{t.awardsTitle}</span>
+                <span class="dest__text">{t.awardsCardText}</span>
+              </span>
+              <Icon name="arrow-right" class="dest__arrow" />
+            </a>
+          </li>
+          <li>
+            <a class="dest dest--recipes" href={href(lang, 'recipes/')}>
+              <span class="dest__icon"><Icon name="book" /></span>
+              <span class="dest__body">
+                <span class="dest__title">{t.recipesTitle}</span>
+                <span class="dest__text">{t.recipesCardText}</span>
+              </span>
+              <Icon name="arrow-right" class="dest__arrow" />
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </main>
+  </div>
+</BaseLayout>
+
+<script>
+  // After voting on this device, the awards card leads straight to the results.
+  import { hasVoted } from '../../scripts/storage';
+  const card = document.getElementById('awards-card');
+  if (card && hasVoted(card.dataset.event!)) {
+    card.setAttribute('href', card.dataset.votedHref!);
+    card.querySelector('.dest__text')!.textContent = card.dataset.votedText!;
+  }
+</script>
+
+<style>
+  /* Composition: two columns of similar height on the open berry background. On the left the title
+     and the two cards; on the right the New Year greeting above the gift box, so the two read
+     as one piece. On phones everything stacks: title, greeting and box, cards. */
+  .home {
+    position: relative;
+    z-index: 0;
+    overflow-x: clip; /* the glow may reach past the window edge */
+    padding-top: var(--s-4);
+  }
+
+  .home__top {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .home__main {
+    display: grid;
+    grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, 34rem) minmax(var(--gutter), 1fr);
+    grid-template-areas:
+      '. intro .'
+      '. stage .'
+      '. dest .';
+    row-gap: var(--s-6);
+    margin-top: var(--s-4);
+  }
+
+  .home__intro {
+    grid-area: intro;
+  }
+
+  .home__destinations {
+    grid-area: dest;
+  }
+
+  /* The greeting is sized from this column's width (cqi), so it keeps the same proportion to the
+     gift box on every screen: clearly visible, but quieter than the title. */
+  .home__stage {
+    position: relative;
+    grid-area: stage;
+    container-type: inline-size;
+  }
+
+  /* A soft berry light behind the greeting and the box; it fades out with no visible edge. */
+  .home__stage::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -18% -22%;
+    background: radial-gradient(closest-side, rgb(196 100 134 / 0.26), rgb(184 88 122 / 0.12) 55%, transparent);
+    pointer-events: none;
+  }
+
+  .home__stage :global(.giftbox) {
+    max-width: none;
+  }
+
+  /* A fine light edge and a deeper shadow lift the burgundy box off the berry background. */
+  .home__stage :global(.giftbox__box) {
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.3),
+      0 0 0 1px rgb(255 200 216 / 0.34),
+      0 24px 44px -14px rgb(38 4 20 / 0.75);
+  }
+
+  .home__greeting {
+    --fit: 8.6cqi;
+    margin-bottom: var(--s-4);
+    color: #f7dbe1;
+    font-size: max(1.75rem, var(--fit));
+    font-weight: 400;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .home__greeting:lang(hy) {
+    --fit: 7.2cqi;
+  }
+
+  .home__title {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: fit-content;
+    font-size: clamp(2.4rem, 10vw, 3.6rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+
+  .home__title :global(.home__sparkles) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 3.25rem;
+  }
+
+  @media (min-width: 30rem) {
+    .home__title :global(.home__sparkles) {
+      top: -0.6rem;
+      right: -3.5rem;
+    }
+  }
+
+  .home__tagline {
+    max-width: 26rem;
+    margin-top: var(--s-4);
+    color: var(--on-dark-muted);
+    font-size: var(--text-lg);
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .home__destinations ul {
+    display: grid;
+    gap: var(--s-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .dest {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--s-4);
+    min-height: 5.25rem;
+    padding: var(--s-3) var(--s-5) var(--s-3) var(--s-4);
+    border: 1px solid rgb(255 255 255 / 0.18);
+    border-radius: var(--radius-lg);
+    color: var(--on-dark);
+    text-decoration: none;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 12px 26px -12px rgb(24 6 30 / 0.5);
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  /* Warm orchid-plum: related to the background, but lighter than the burgundy gift box */
+  .dest--recipes {
+    background: linear-gradient(135deg, #934a92, #7a3a7e);
+  }
+
+  .dest--recipes:hover {
+    background: linear-gradient(135deg, #9d549c, #844288);
+  }
+
+  .dest--awards {
+    background: linear-gradient(135deg, #4c63c2, #3e52b0);
+  }
+
+  .dest--awards:hover {
+    background: linear-gradient(135deg, #566dcb, #485cba);
+  }
+
+  .dest:hover {
+    border-color: rgb(255 255 255 / 0.3);
+  }
+
+  .dest__icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.1);
+    color: #f8dcf0;
+  }
+
+  .dest--awards .dest__icon {
+    color: var(--sapphire-300);
+  }
+
+  .dest__icon :global(svg) {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .dest__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .dest__title {
+    font-size: clamp(1.2rem, 4.4vw, 1.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .dest__text {
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
+    line-height: 1.4;
+  }
+
+  .dest :global(.dest__arrow) {
+    width: 1.6rem;
+    height: 1.6rem;
+    opacity: 0.85;
+  }
+
+  @media (max-width: 21rem) {
+    .dest {
+      gap: var(--s-3);
+      padding-right: var(--s-4);
+    }
+
+    .dest {
+      grid-template-columns: 1fr auto;
+    }
+
+    .dest__icon {
+      display: none;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    /* Centre the composition in the window instead of leaving the bottom half empty. */
+    .home {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100vh - 7rem);
+      min-height: calc(100dvh - 7rem);
+    }
+
+    /* The language switch lines up with the right edge of the gift box. */
+    .home__top {
+      width: min(100% - 2 * var(--gutter), 74rem);
+    }
+
+    .home__main {
+      flex: 0 0 auto;
+      grid-template-columns:
+        minmax(var(--gutter), 1fr) minmax(0, 30rem) clamp(2.5rem, 5vw, 5rem)
+        minmax(0, 39rem) minmax(var(--gutter), 1fr);
+      grid-template-areas:
+        '. intro . stage .'
+        '. dest . stage .';
+      row-gap: 0;
+      margin-block: auto;
+      padding-block: var(--s-6);
+    }
+
+    .home__stage {
+      align-self: center;
+    }
+
+    .home__destinations {
+      margin-top: var(--s-7);
+    }
+
+    .home__greeting {
+      margin-bottom: var(--s-5);
+    }
+
+    .home__stage :global(.giftbox__bow) {
+      width: 8rem;
+    }
+
+    .home__title {
+      font-size: clamp(3.4rem, 5vw, 4.25rem);
+    }
+
+    .home__tagline {
+      max-width: 27rem;
+      margin-top: var(--s-5);
+    }
+
+    .home__destinations ul {
+      gap: var(--s-4);
+    }
+
+    .dest {
+      min-height: 6.25rem;
+      padding: var(--s-4) var(--s-6) var(--s-4) var(--s-5);
+    }
+
+    .dest__icon {
+      width: 3.5rem;
+      height: 3.5rem;
+    }
+
+    .dest__icon :global(svg) {
+      width: 2rem;
+      height: 2rem;
+    }
+
+    .dest__title {
+      font-size: 1.5rem;
+    }
+  }
+</style>

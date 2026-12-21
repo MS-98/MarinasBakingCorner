@@ -1,0 +1,31 @@
+// Cloudflare Worker for the Nor Tari Cookie Awards voting API.
+// No secrets belong in this file: it is committed to the public repository.
+// The one secret, IP_HASH_SALT, is set with `npx wrangler secret put IP_HASH_SALT --config worker/wrangler.jsonc`.
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "mbc-votes",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "send_metrics": false,
+  "observability": { "enabled": false },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "mbc-votes",
+      // Replace with the id printed by `npx wrangler d1 create mbc-votes` before deploying.
+      // The placeholder is fine for local development.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    // The website's origin (scheme + host, no path). Replace YOUR-GITHUB-USERNAME before deploying.
+    // Several origins may be listed, separated by commas.
+    "ALLOWED_ORIGINS": "https://YOUR-GITHUB-USERNAME.github.io",
+    // Set to "false" and redeploy to close voting. Results stay visible.
+    "VOTING_OPEN": "true",
+    // Submissions accepted per hour from one network (relatives on the same Wi-Fi share one address).
+    "RATE_LIMIT_PER_HOUR": "30"
+  }
+}

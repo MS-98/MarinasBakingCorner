@@ -1,0 +1,383 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InnerHeader from '../../../components/InnerHeader.astro';
+import QuestionField from '../../../components/QuestionField.astro';
+import Sparkles from '../../../components/Sparkles.astro';
+import Icon from '../../../components/Icon.astro';
+import VotingNotOpen from '../../../components/VotingNotOpen.astro';
+import { languages, ui, type Lang } from '../../../i18n/ui';
+import { href, asset } from '../../../i18n/paths';
+import { awards } from '../../../data/awards';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const notOpen = import.meta.env.PUBLIC_VOTING_NOT_OPEN === 'true';
+
+const config = {
+  eventId: awards.eventId,
+  lang,
+  resultsUrl: href(lang, 'results/'),
+  questions: awards.questions.map((q) => ({ id: q.id, type: q.type, required: q.required })),
+  strings: {
+    submit: t.submit,
+    sending: t.sending,
+    tryAgain: t.tryAgain,
+    errorRequiredSummary: t.errorRequiredSummary,
+    submitError: t.submitError,
+    submitErrorServer: t.submitErrorServer,
+    votingClosed: t.votingClosed,
+    rateLimited: t.rateLimited,
+  },
+};
+---
+
+<BaseLayout lang={lang} title={t.awardsTitle} path="awards/" theme="vote" description={t.awardsCardText}>
+  <InnerHeader lang={lang} path="awards/" section="vote" />
+
+  <main id="main" class="awards container">
+    <header class="page-hero">
+      <Icon name="trophy" class="page-hero__icon" />
+      <h1 class="page-hero__title">{t.awardsTitle}</h1>
+      {!notOpen && <p class="page-hero__text">{t.awardsIntro}</p>}
+    </header>
+
+    {notOpen && <VotingNotOpen lang={lang} />}
+
+    {!notOpen && (<>
+    <p class="already-voted" id="already-voted" hidden>
+      <span>{t.alreadyVoted}</span>
+      <a href={href(lang, 'results/')}>{t.seeResults}</a>
+    </p>
+
+    <noscript>
+      <p class="noscript">{t.noscriptVote}</p>
+    </noscript>
+
+    <form id="vote-form" class="vote-form" novalidate>
+      {awards.questions.map((q) => <QuestionField question={q} lang={lang} />)}
+
+      <section class="thoughts" aria-labelledby="thoughts-title">
+        <div class="thoughts__intro">
+          <Sparkles class="thoughts__sparkles" />
+          <h2 id="thoughts-title" class="thoughts__title">{t.thoughtsTitle}</h2>
+          <p>{t.thoughtsIntro}</p>
+          <p class="thoughts__private">
+            <Icon name="lock" />
+            <span>{t.thoughtsPrivate}</span>
+          </p>
+        </div>
+
+        <ul class="comment-rows" role="list">
+          {
+            awards.sweets.map((sweet) => (
+              <li class="comment-row">
+                <label class="comment-row__label" for={`comment-${sweet.id}`}>
+                  <img src={asset(sweet.icon)} alt="" width="56" height="56" loading="lazy" />
+                  <span>
+                    {sweet.name[lang]}
+                    <span class="visually-hidden">{t.commentLabelSuffix}</span>
+                  </span>
+                </label>
+                <textarea
+                  id={`comment-${sweet.id}`}
+                  data-comment={sweet.id}
+                  rows="3"
+                  maxlength="2000"
+                  placeholder={t.commentPlaceholder}
+                />
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="anything-else">
+          <label for="comment-general" class="anything-else__title">{t.anythingElseTitle}</label>
+          <p class="anything-else__hint" id="general-hint">{t.anythingElseHint}</p>
+          <textarea
+            id="comment-general"
+            data-comment="general"
+            rows="6"
+            maxlength="4000"
+            aria-describedby="general-hint"
+            placeholder={t.commentPlaceholder}></textarea>
+        </div>
+      </section>
+
+      <!-- Honeypot: invisible to people, sometimes filled in by spam bots. -->
+      <div class="hp" aria-hidden="true">
+        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+      </div>
+
+      <div class="submit-area">
+        <div class="form-error" id="vote-error" role="alert" tabindex="-1" hidden>
+          <Icon name="alert" />
+          <p>{t.submitError}</p>
+        </div>
+        <button type="submit" class="btn btn--primary vote-submit" id="vote-submit">
+          <span class="vote-submit__label">{t.submit}</span>
+          <Icon name="arrow-right" />
+        </button>
+        <p class="vote-status" id="vote-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+    <script type="application/json" id="vote-config" set:html={JSON.stringify(config)} />
+    <script>
+      import '../../../scripts/vote';
+    </script>
+    </>)}
+  </main>
+</BaseLayout>
+
+<style>
+  .awards {
+    max-width: 56rem;
+  }
+
+  .page-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-4) 0 var(--s-5);
+    text-align: center;
+  }
+
+  .page-hero :global(.page-hero__icon) {
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--pink-300);
+  }
+
+  .page-hero__title {
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .page-hero__text {
+    max-width: 32rem;
+    color: var(--on-dark-muted);
+    font-size: var(--text-lg);
+  }
+
+  .already-voted,
+  .noscript {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+    margin-bottom: var(--s-5);
+    padding: var(--s-4) var(--s-5);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius);
+    background: var(--surface-dark-2);
+  }
+
+  .already-voted a {
+    font-weight: 700;
+    color: var(--pink-200);
+  }
+
+  .vote-form {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  /* ---------- Share your thoughts ---------- */
+  .thoughts {
+    margin-top: var(--s-6);
+  }
+
+  .thoughts__intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-3);
+    max-width: 38rem;
+    margin: 0 auto var(--s-5);
+    text-align: center;
+    color: var(--on-dark-muted);
+  }
+
+  .thoughts__intro :global(.thoughts__sparkles) {
+    width: 4rem;
+  }
+
+  .thoughts__title {
+    color: var(--on-dark);
+    font-size: clamp(1.6rem, 5.5vw, 1.9rem);
+    font-weight: 900;
+  }
+
+  .thoughts__private {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-4);
+    border-radius: var(--pill);
+    background: var(--surface-dark-2);
+    color: var(--on-dark);
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+
+  .thoughts__private :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
+    color: var(--sapphire-300);
+  }
+
+  .comment-rows {
+    display: grid;
+    gap: var(--s-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .comment-row {
+    display: grid;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-dark);
+  }
+
+  .comment-row__label {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .comment-row__label img {
+    width: 3.25rem;
+    height: 3.25rem;
+    flex: none;
+  }
+
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 6.5rem;
+    padding: var(--s-3) var(--s-4);
+    border: 1.5px solid #cbd3f2;
+    border-radius: var(--radius-sm);
+    background: var(--white);
+    color: var(--ink);
+    font-size: var(--text-base);
+    line-height: 1.5;
+    resize: vertical;
+  }
+
+  textarea::placeholder {
+    color: #776887;
+  }
+
+  textarea:focus-visible {
+    outline: 3px solid var(--focus-on-dark);
+    outline-offset: 2px;
+    border-color: var(--plum-text);
+  }
+
+  .anything-else {
+    display: grid;
+    gap: var(--s-2);
+    margin-top: var(--s-5);
+    padding: var(--s-5) var(--s-4);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-dark);
+  }
+
+  .anything-else__title {
+    font-size: clamp(1.35rem, 5vw, 1.6rem);
+    font-weight: 700;
+  }
+
+  .anything-else__hint {
+    margin-bottom: var(--s-2);
+    color: var(--on-dark-muted);
+  }
+
+  .anything-else textarea {
+    min-height: 10rem;
+  }
+
+  .hp {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  /* ---------- Submit ---------- */
+  .submit-area {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-4);
+    margin-top: var(--s-5);
+  }
+
+  .vote-submit {
+    width: 100%;
+    max-width: 30rem;
+    min-height: 3.75rem;
+    font-size: var(--text-lg);
+    box-shadow: 0 10px 24px rgb(16 6 26 / 0.25);
+  }
+
+  .vote-status {
+    min-height: 1.6em;
+    color: var(--pink-200);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .form-error {
+    display: flex;
+    gap: var(--s-3);
+    width: 100%;
+    max-width: 36rem;
+    padding: var(--s-4) var(--s-5);
+    border: 1px solid var(--pink-300);
+    border-radius: var(--radius);
+    background: rgb(242 167 195 / 0.14);
+    color: var(--on-dark);
+  }
+
+  .form-error :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    margin-top: 0.1rem;
+    color: var(--pink-300);
+  }
+
+  @media (min-width: 40rem) {
+    .comment-row {
+      grid-template-columns: 13rem 1fr;
+      align-items: start;
+      gap: var(--s-5);
+      padding: var(--s-5);
+    }
+
+    .comment-row__label {
+      padding-top: var(--s-2);
+    }
+
+    .anything-else {
+      padding: var(--s-6);
+    }
+  }
+</style>

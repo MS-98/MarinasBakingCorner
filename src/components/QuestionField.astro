@@ -1,0 +1,274 @@
+---
+// One voting question: title, hint, and the illustrated sweet choices directly underneath.
+// Native radio buttons / checkboxes keep it keyboard- and screen-reader-friendly.
+import Icon from './Icon.astro';
+import { awards, type Question } from '../data/awards';
+import { ui, type Lang } from '../i18n/ui';
+import { asset } from '../i18n/paths';
+
+interface Props {
+  question: Question;
+  lang: Lang;
+}
+
+const { question: q, lang } = Astro.props;
+const t = ui[lang];
+const inputType = q.type === 'multi' ? 'checkbox' : 'radio';
+const canClear = q.type === 'single' && !q.required;
+---
+
+<fieldset
+  class="question"
+  id={`q-${q.id}`}
+  aria-describedby={q.required ? `hint-${q.id} err-${q.id}` : `hint-${q.id}`}
+>
+  <legend class="question__title">
+    {q.title[lang]}
+    {q.required && <span class="question__required">{t.required}</span>}
+  </legend>
+  <div class="question__meta">
+    <p class="question__hint" id={`hint-${q.id}`}>{q.hint[lang]}</p>
+    {
+      canClear && (
+        <button type="button" class="question__clear" data-clear={q.id} hidden>
+          <Icon name="x" />
+          {t.clearChoice}
+        </button>
+      )
+    }
+  </div>
+  {
+    /* Only a required question can show this error (and only then is it part of the description,
+       because screen readers read a referenced description even while it is hidden). */
+    q.required && (
+      <p class="question__error" id={`err-${q.id}`} role="alert" hidden>
+        <Icon name="alert" />
+        <span>{t.errorRequired}</span>
+      </p>
+    )
+  }
+  <ul class="choices" role="list">
+    {
+      awards.sweets.map((sweet) => (
+        <li>
+          <label class:list={['choice', `choice--${inputType}`]}>
+            <input type={inputType} name={q.id} value={sweet.id} />
+            <span class="choice__mark" aria-hidden="true">
+              <Icon name="check" />
+            </span>
+            <img src={asset(sweet.icon)} alt="" width="64" height="64" loading="lazy" />
+            <span class="choice__name">{sweet.name[lang]}</span>
+          </label>
+        </li>
+      ))
+    }
+  </ul>
+</fieldset>
+
+<style>
+  .question {
+    min-width: 0;
+    margin: 0;
+    padding: var(--s-5) var(--s-4);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-dark);
+    scroll-margin-top: var(--s-4);
+  }
+
+  .question.has-error {
+    border-color: var(--pink-300);
+  }
+
+  .question__title {
+    float: left; /* lets the legend sit inside the padded box in every browser */
+    width: 100%;
+    padding: 0;
+    font-size: clamp(1.25rem, 4.6vw, 1.45rem);
+    font-weight: 700;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .question__title + * {
+    clear: both;
+  }
+
+  .question__required {
+    display: inline-block;
+    margin-inline-start: var(--s-2);
+    padding: 0.05rem 0.55rem;
+    border-radius: var(--pill);
+    background: rgb(242 167 195 / 0.18);
+    color: var(--pink-200);
+    font-size: 0.85rem;
+    font-weight: 700;
+    vertical-align: 0.3em;
+  }
+
+  .question__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-2) var(--s-4);
+    padding-top: var(--s-2);
+    margin-bottom: var(--s-4);
+  }
+
+  .question__hint {
+    color: var(--on-dark-muted);
+  }
+
+  .question__clear {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    min-height: 2.75rem;
+    padding: 0 var(--s-3);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--pill);
+    background: transparent;
+    font-size: var(--text-sm);
+    cursor: pointer;
+  }
+
+  .question__clear :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .question__error {
+    display: flex;
+    gap: var(--s-2);
+    align-items: flex-start;
+    margin-bottom: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius-sm);
+    background: rgb(242 167 195 / 0.16);
+    color: var(--pink-200);
+    font-weight: 700;
+  }
+
+  .question__error :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+    flex: none;
+    margin-top: 0.15rem;
+  }
+
+  .choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .choice {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    height: 100%;
+    min-height: 7.75rem;
+    padding: var(--s-4) var(--s-2) var(--s-3);
+    border: 1.5px solid rgb(255 255 255 / 0.12);
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.07);
+    text-align: center;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .choice:hover {
+    background: rgb(255 255 255 / 0.11);
+  }
+
+  /* The real input covers the whole card: big click target, correct focus. */
+  .choice input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .choice:has(input:focus-visible) {
+    outline: 3px solid var(--focus-on-dark);
+    outline-offset: 3px;
+  }
+
+  @supports not selector(:has(*)) {
+    .choice:focus-within {
+      outline: 3px solid var(--focus-on-dark);
+      outline-offset: 3px;
+    }
+  }
+
+  .choice.is-checked {
+    border-color: var(--pink-300);
+    background: rgb(201 87 138 / 0.24);
+  }
+
+  .choice img {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .choice__name {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .choice__mark {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 2px solid rgb(255 255 255 / 0.45);
+    border-radius: 50%;
+    color: transparent;
+  }
+
+  .choice--checkbox .choice__mark {
+    border-radius: 6px;
+  }
+
+  .choice__mark :global(svg) {
+    width: 1.1rem;
+    height: 1.1rem;
+    stroke-width: 3;
+  }
+
+  .choice.is-checked .choice__mark {
+    border-color: var(--pink-300);
+    background: var(--pink-300);
+    color: var(--plum-900);
+  }
+
+  @media (min-width: 40rem) {
+    .question {
+      padding: var(--s-5) var(--s-6);
+    }
+
+    .choices {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .choice img {
+      width: 4.5rem;
+      height: 4.5rem;
+    }
+  }
+</style>

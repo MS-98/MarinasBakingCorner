@@ -1,0 +1,145 @@
+---
+// The homepage hero: a straight-front gift box with eight slots and a corner ribbon.
+// The sweets come from awards.json, so replacing an icon never changes the layout.
+import { awards } from '../data/awards';
+import { asset } from '../i18n/paths';
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+const slots = awards.sweets.slice(0, 8);
+---
+
+<figure class="giftbox" role="img" aria-label={label}>
+  <div class="giftbox__box">
+    <ul class="giftbox__slots">
+      {
+        slots.map((sweet) => (
+          <li class="giftbox__slot">
+            <img src={asset(sweet.icon)} alt="" width="96" height="96" />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <svg class="giftbox__bow" viewBox="0 0 100 80" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="bow-loop" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#e98bb0" />
+        <stop offset="1" stop-color="#bf4b7b" />
+      </linearGradient>
+      <linearGradient id="bow-tail" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#cf5d8b" />
+        <stop offset="1" stop-color="#9b3764" />
+      </linearGradient>
+    </defs>
+    <path d="M47 40 35 74l8-4 5 8 3-36z" fill="url(#bow-tail)" />
+    <path d="M53 40l12 32-8-3-4 8-2-36z" fill="url(#bow-tail)" />
+    <path d="M50 38C31 10 6 14 11 32c4 13 24 13 39 6z" fill="url(#bow-loop)" />
+    <path d="M50 38C69 10 94 14 89 32c-4 13-24 13-39 6z" fill="url(#bow-loop)" />
+    <path d="M50 38C38 24 22 22 21 29c0 6 13 10 29 9z" fill="#a33f6c" opacity=".45" />
+    <path d="M50 38C62 24 78 22 79 29c0 6-13 10-29 9z" fill="#a33f6c" opacity=".4" />
+    <path d="M16 26c3-6 12-8 21-3M84 26c-3-6-12-8-21-3" fill="none" stroke="#fbd3e2" stroke-width="1.6" stroke-linecap="round" opacity=".7" />
+    <ellipse cx="50" cy="38" rx="8" ry="7" fill="#e27da5" />
+    <ellipse cx="48" cy="35.5" rx="3.4" ry="2" fill="#fbd3e2" opacity=".65" />
+  </svg>
+</figure>
+
+<style>
+  .giftbox {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+    padding-top: 1.25rem;
+  }
+
+  /* Soft shadow on the "table" under the box */
+  .giftbox::before {
+    content: '';
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    bottom: -1.1rem;
+    height: 1.6rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgb(24 6 30 / 0.45), transparent);
+    pointer-events: none;
+  }
+
+  .giftbox__box {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(0.6rem, 2.5vw, 0.9rem);
+    border-bottom: 0.45rem solid #5c1c3f; /* the front lip gives the box some thickness */
+    border-radius: 20px;
+    background: linear-gradient(180deg, #a53f70 0%, #8b305e 16%, #76274f 100%);
+    box-shadow:
+      inset 0 1.5px 0 rgb(255 255 255 / 0.3),
+      inset 0 -1px 0 rgb(255 255 255 / 0.08),
+      0 20px 36px -16px rgb(24 6 30 / 0.6);
+  }
+
+  /* Satin ribbon crossing the top-right corner */
+  .giftbox__box::after {
+    content: '';
+    position: absolute;
+    top: 1.6rem;
+    right: -2.4rem;
+    width: 9rem;
+    height: 0.95rem;
+    background: linear-gradient(180deg, #e27da5 0%, #c4527f 55%, #a8406b 100%);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.2);
+    transform: rotate(40deg);
+    pointer-events: none;
+  }
+
+  .giftbox__slots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.4rem, 1.6vw, 0.65rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .giftbox__slot {
+    position: relative;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background: radial-gradient(circle at 50% 38%, #62203f 0%, #4b1631 75%);
+    box-shadow:
+      inset 0 3px 6px rgb(0 0 0 / 0.35),
+      inset 0 -1px 0 rgb(255 255 255 / 0.08);
+  }
+
+  /* A faint pleated paper liner under each sweet */
+  .giftbox__slot::before {
+    content: '';
+    position: absolute;
+    inset: 11%;
+    border: 1.5px dashed rgb(255 214 230 / 0.16);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(255 226 238 / 0.1), rgb(255 226 238 / 0.03) 70%);
+  }
+
+  .giftbox__slot img {
+    position: relative;
+    width: 84%;
+    height: auto;
+    filter: drop-shadow(0 2px 2px rgb(30 4 20 / 0.35));
+  }
+
+  .giftbox__bow {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.25rem;
+    z-index: 1;
+    width: clamp(5rem, 22vw, 7rem);
+    transform: rotate(18deg);
+    filter: drop-shadow(0 3px 4px rgb(0 0 0 / 0.28));
+  }
+</style>

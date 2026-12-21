@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><!-- PLACEHOLDER illustration for Stage 1. Replace with the final artwork (square SVG/PNG/WebP, transparent background). -->
+<defs><linearGradient id="g" x1=".2" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#bf7b3f"/><stop offset="1" stop-color="#874a21"/></linearGradient></defs>
+<ellipse cx="60" cy="102" rx="34" ry="5" fill="#2a0b1c" opacity=".22"/>
+<path d="M60 98C22 74 12 50 24 33 36 17 56 22 60 36 64 22 84 17 96 33 108 50 98 74 60 98Z" fill="url(#g)"/>
+<path d="M60 86C31 67 24 50 32 39 40 28 54 32 60 44 66 32 80 28 88 39 96 50 89 67 60 86Z" fill="none" stroke="#fdf6ea" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="1 7"/>
+<g fill="#fdf6ea"><circle cx="48" cy="50" r="2.5"/><circle cx="72" cy="50" r="2.5"/><circle cx="60" cy="62" r="2.5"/></g>
+<path d="M32 34c4-6 12-8 18-4" fill="none" stroke="#e2a467" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+</svg>

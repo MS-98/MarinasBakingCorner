@@ -1,0 +1,116 @@
+---
+// The QR code points here. A returning guest goes straight to their language;
+// a first-time guest picks one. The buttons are plain links, so they work without JavaScript.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Sparkles from '../components/Sparkles.astro';
+import { href, asset, base } from '../i18n/paths';
+---
+
+<BaseLayout lang="en" title="Marina's Baking Corner" theme="home" rememberLang={false}>
+  <script is:inline slot="head" define:vars={{ base }}>
+    try {
+      var l = localStorage.getItem('mbc.lang');
+      if (l === 'en' || l === 'hy') location.replace(base + l + '/');
+    } catch (e) {}
+  </script>
+
+  <main id="main" class="chooser container">
+    <h1 class="chooser__title">
+      <span>Marina's</span>
+      <span>Baking Corner</span>
+      <Sparkles class="chooser__sparkles" />
+    </h1>
+    <p class="chooser__prompt">
+      <span>Choose your language</span>
+      <span lang="hy">Ընտրեք լեզուն</span>
+    </p>
+    <ul class="chooser__options">
+      <li>
+        <a class="chooser__btn" href={href('hy')} hreflang="hy" lang="hy">
+          <img src={asset('flags/am.svg')} alt="" width="40" height="20" />
+          <span>Հայերեն</span>
+        </a>
+      </li>
+      <li>
+        <a class="chooser__btn" href={href('en')} hreflang="en">
+          <img src={asset('flags/gb.svg')} alt="" width="40" height="20" />
+          <span>English</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+</BaseLayout>
+
+<style>
+  .chooser {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--s-5);
+    min-height: 70vh;
+    padding-block: var(--s-7);
+    text-align: center;
+  }
+
+  .chooser__title {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    font-size: clamp(2.4rem, 10vw, 3.4rem);
+    font-weight: 900;
+    line-height: 1.02;
+    letter-spacing: -0.015em;
+  }
+
+  .chooser__title :global(.chooser__sparkles) {
+    position: absolute;
+    top: -1.75rem;
+    right: -1.5rem;
+    width: 3rem;
+  }
+
+  .chooser__prompt {
+    display: grid;
+    gap: var(--s-1);
+    color: var(--on-dark-muted);
+    font-size: var(--text-lg);
+  }
+
+  .chooser__options {
+    display: grid;
+    gap: var(--s-4);
+    width: min(100%, 19rem);
+    padding: 0;
+    list-style: none;
+  }
+
+  .chooser__btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-3);
+    min-height: 3.5rem;
+    padding: 0 var(--s-5);
+    border: 1.5px solid rgb(255 255 255 / 0.2);
+    border-radius: var(--radius);
+    background: var(--surface-dark-2);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .chooser__btn:hover {
+    border-color: var(--pink-300);
+    background: rgb(255 255 255 / 0.14);
+  }
+
+  .chooser__btn img {
+    width: 2rem;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+  }
+</style>

@@ -1,0 +1,377 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import InnerHeader from '../../../components/InnerHeader.astro';
+import Icon from '../../../components/Icon.astro';
+import VotingNotOpen from '../../../components/VotingNotOpen.astro';
+import { languages, ui, type Lang } from '../../../i18n/ui';
+import { href, asset } from '../../../i18n/paths';
+import { awards } from '../../../data/awards';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const notOpen = import.meta.env.PUBLIC_VOTING_NOT_OPEN === 'true';
+
+const config = {
+  eventId: awards.eventId,
+  questions: awards.questions.map((q) => ({
+    id: q.id,
+    type: q.type,
+    podium: Boolean(q.podium),
+    title: q.resultTitle[lang],
+    topLabel: q.topLabel?.[lang] ?? t.mostChosen,
+  })),
+  sweets: awards.sweets.map((s) => ({ id: s.id, name: s.name[lang], icon: asset(s.icon) })),
+  strings: {
+    votedOne: t.votedOne,
+    votedMany: t.votedMany,
+    noVotes: t.noVotes,
+    tied: t.tied,
+    and: t.and,
+    ofAnswered: t.ofAnswered,
+    answeredNote: t.answeredNote,
+    answeredNoteOne: t.answeredNoteOne,
+    multiNote: t.multiNote,
+    place1: t.place1,
+    place2: t.place2,
+    place3: t.place3,
+    resultsError: t.resultsError,
+  },
+};
+---
+
+<BaseLayout lang={lang} title={t.resultsTitle} path="results/" theme="awards">
+  <InnerHeader lang={lang} path="results/" section="vote" />
+
+  <main id="main" class="results container">
+    <header class="results-hero">
+      <p class="results-hero__eyebrow">
+        <Icon name="trophy" />
+        <span>{t.awardsTitle}</span>
+      </p>
+      <h1 class="results-hero__title">{t.resultsTitle}</h1>
+    </header>
+
+    {notOpen && <VotingNotOpen lang={lang} />}
+
+    {!notOpen && (<>
+    <p id="results-status" class="results-status" role="status" aria-live="polite">{t.resultsLoading}</p>
+    <noscript><p class="results-status">{t.noscriptVote}</p></noscript>
+
+    <section id="results-locked" class="locked" aria-labelledby="locked-title" hidden>
+      <Icon name="lock" class="locked__icon" />
+      <h2 id="locked-title">{t.resultsLockedTitle}</h2>
+      <p>{t.resultsLockedText}</p>
+      <a class="btn btn--primary" href={href(lang, 'awards/')}>
+        {t.goVote}
+        <Icon name="arrow-right" />
+      </a>
+    </section>
+
+    <div id="results-view" hidden>
+      <p id="results-thanks" class="thanks" hidden>
+        <Icon name="heart" />
+        <span>{t.thanks}</span>
+      </p>
+      <p id="results-sample" class="sample" hidden>
+        <span class="demo-pill">{t.demoTag}</span>
+        {t.sampleNote}
+      </p>
+      <p id="results-total" class="total"></p>
+      <div id="results-sections" class="result-sections"></div>
+    </div>
+
+    <script type="application/json" id="results-config" set:html={JSON.stringify(config)} />
+    <script>
+      import '../../../scripts/results';
+    </script>
+    </>)}
+  </main>
+</BaseLayout>
+
+<style>
+  .results {
+    max-width: 52rem;
+  }
+
+  .results-hero {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: var(--s-2);
+    padding: var(--s-5) 0 var(--s-5);
+    text-align: center;
+  }
+
+  .results-hero__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    color: var(--on-dark-muted);
+    font-weight: 700;
+  }
+
+  .results-hero__eyebrow :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: var(--pink-300);
+  }
+
+  .results-hero__title {
+    font-size: clamp(2rem, 8vw, 2.6rem);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .results-status {
+    text-align: center;
+    color: var(--on-dark-muted);
+  }
+
+  .results-status:empty {
+    display: none;
+  }
+
+  .locked {
+    display: grid;
+    justify-items: center;
+    gap: var(--s-4);
+    max-width: 34rem;
+    margin: var(--s-4) auto 0;
+    padding: var(--s-6) var(--s-5);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-dark);
+    text-align: center;
+  }
+
+  .locked :global(.locked__icon) {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--sapphire-300);
+  }
+
+  .locked h2 {
+    font-size: var(--text-xl);
+  }
+
+  .locked p {
+    color: var(--on-dark-muted);
+  }
+
+  .thanks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    margin-bottom: var(--s-4);
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--radius);
+    background: rgb(242 167 195 / 0.16);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .thanks :global(svg) {
+    width: 1.4rem;
+    height: 1.4rem;
+    flex: none;
+    color: var(--pink-300);
+  }
+
+  .sample {
+    margin-bottom: var(--s-4);
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
+    text-align: center;
+  }
+
+  .total {
+    margin-bottom: var(--s-6);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .result-sections {
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  /* The blocks below are drawn by the results script. */
+  .results :global(.result-block) {
+    padding: var(--s-5) var(--s-4);
+    border: 1px solid var(--on-dark-line);
+    border-radius: var(--radius-lg);
+    background: var(--surface-dark);
+  }
+
+  .results :global(.result-block__title) {
+    margin-bottom: var(--s-2);
+    font-size: clamp(1.3rem, 4.6vw, 1.5rem);
+  }
+
+  .results :global(.result-winner) {
+    margin-bottom: var(--s-5);
+    color: var(--on-dark-muted);
+  }
+
+  .results :global(.result-winner strong) {
+    color: var(--pink-200);
+  }
+
+  .results :global(.result-empty),
+  .results :global(.result-note) {
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
+  }
+
+  .results :global(.result-note) {
+    margin-top: var(--s-4);
+  }
+
+  /* Podium: DOM order is 1st, 2nd, 3rd; displayed as 2nd · 1st · 3rd. */
+  .results :global(.podium) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--s-2);
+    max-width: 30rem;
+    margin: 0 auto var(--s-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  .results :global(.podium__item) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-1);
+    text-align: center;
+  }
+
+  .results :global(.podium__item--1) {
+    order: 2;
+  }
+
+  .results :global(.podium__item--2) {
+    order: 1;
+  }
+
+  .results :global(.podium__item--3) {
+    order: 3;
+  }
+
+  .results :global(.podium__item .result-icon) {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  .results :global(.podium__item--1 .result-icon) {
+    width: 4.75rem;
+    height: 4.75rem;
+  }
+
+  .results :global(.podium__name) {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .results :global(.podium__count) {
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
+  }
+
+  .results :global(.podium__step) {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 3rem;
+    margin-top: var(--s-2);
+    border-radius: 12px 12px 4px 4px;
+    background: rgb(170 189 242 / 0.18);
+    font-weight: 900;
+  }
+
+  .results :global(.podium__item--1 .podium__step) {
+    height: 4.5rem;
+    background: rgb(242 167 195 / 0.3);
+  }
+
+  .results :global(.podium__item--2 .podium__step) {
+    height: 3.5rem;
+  }
+
+  /* Bars */
+  .results :global(.bars) {
+    display: grid;
+    gap: var(--s-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .results :global(.bar__head) {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: var(--s-3);
+    margin-bottom: var(--s-2);
+  }
+
+  .results :global(.bar__head .result-icon) {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .results :global(.bar__name) {
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .results :global(.bar__figure) {
+    color: var(--on-dark-muted);
+    font-size: var(--text-sm);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .results :global(.bar__track) {
+    height: 0.75rem;
+    border-radius: var(--pill);
+    background: rgb(255 255 255 / 0.1);
+    overflow: hidden;
+  }
+
+  .results :global(.bar__fill) {
+    height: 100%;
+    min-width: 0.25rem;
+    border-radius: var(--pill);
+    background: var(--sapphire-300);
+  }
+
+  .results :global(.bar--top .bar__fill) {
+    background: var(--pink-300);
+  }
+
+  @media (max-width: 26rem) {
+    .results :global(.bar__head) {
+      grid-template-columns: auto 1fr;
+    }
+
+    .results :global(.bar__figure) {
+      grid-column: 2;
+      text-align: left;
+      margin-top: -0.4rem;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .results :global(.result-block) {
+      padding: var(--s-6);
+    }
+  }
+</style>

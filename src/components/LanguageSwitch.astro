@@ -1,0 +1,80 @@
+---
+// Two clearly labelled language buttons. Each links to the same page in that language.
+import { languages, languageNames, ui, type Lang } from '../i18n/ui';
+import { href, asset } from '../i18n/paths';
+
+interface Props {
+  lang: Lang;
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const flags: Record<Lang, string> = { en: 'flags/gb.svg', hy: 'flags/am.svg' };
+---
+
+<nav class="lang-switch" aria-label={ui[lang].languageLabel}>
+  <ul>
+    {
+      languages.map((l) => (
+        <li>
+          <a
+            href={href(l, path)}
+            hreflang={l}
+            lang={l}
+            aria-current={l === lang ? 'true' : undefined}
+            aria-label={languageNames[l].full}
+            data-lang-link={l}
+          >
+            <img src={asset(flags[l])} alt="" width="24" height="12" />
+            <span>{languageNames[l].short}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    gap: var(--s-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 3rem;
+    min-width: 3rem;
+    padding: 0 var(--s-4);
+    border: 1.5px solid var(--on-dark-line);
+    border-radius: var(--pill);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--on-dark);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  a:hover {
+    background: var(--surface-dark-2);
+  }
+
+  a[aria-current='true'] {
+    border-color: var(--pink-300);
+    background: rgb(242 167 195 / 0.16);
+  }
+
+  img {
+    width: 1.5rem;
+    height: auto;
+    border-radius: 3px;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25);
+  }
+</style>

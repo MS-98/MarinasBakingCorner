@@ -1,0 +1,71 @@
+---
+// GitHub Pages shows this for any missing address. If the address is missing its
+// /en/ or /hy/ part, it quietly adds the remembered language and tries again.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { href, base } from '../i18n/paths';
+---
+
+<BaseLayout lang="en" title="Page not found" theme="home" rememberLang={false}>
+  <script is:inline slot="head" define:vars={{ base }}>
+    try {
+      var p = location.pathname;
+      if (p.indexOf(base) === 0) {
+        var rest = p.slice(base.length);
+        if (rest && !/^(en|hy)(\/|$)/.test(rest)) {
+          var l = localStorage.getItem('mbc.lang');
+          location.replace(base + (l === 'hy' ? 'hy' : 'en') + '/' + rest);
+        }
+      }
+    } catch (e) {}
+  </script>
+
+  <main id="main" class="missing container">
+    <h1>Page not found</h1>
+    <p lang="hy">Էջը չի գտնվել</p>
+    <p class="missing__text">
+      This page doesn't exist. Please start from the homepage.
+      <span lang="hy">Այս էջը գոյություն չունի։ Խնդրում եմ, սկսեք գլխավոր էջից։</span>
+    </p>
+    <ul class="missing__links">
+      <li><a class="btn btn--ghost-dark" href={href('hy')} lang="hy">Գլխավոր էջ</a></li>
+      <li><a class="btn btn--ghost-dark" href={href('en')}>Homepage</a></li>
+    </ul>
+  </main>
+</BaseLayout>
+
+<style>
+  .missing {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: var(--s-4);
+    min-height: 70vh;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    font-weight: 900;
+  }
+
+  .missing h1 + p {
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  .missing__text {
+    display: grid;
+    gap: var(--s-1);
+    max-width: 30rem;
+    color: var(--on-dark-muted);
+  }
+
+  .missing__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-3);
+    padding: 0;
+    list-style: none;
+  }
+</style>

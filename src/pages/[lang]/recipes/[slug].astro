@@ -1,0 +1,824 @@
+---
+// One recipe. Order: introduction → ingredients → steps → storage & nutrition.
+// Optional sections are left out when their data is missing.
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import RecipeBand from '../../../components/RecipeBand.astro';
+import Icon from '../../../components/Icon.astro';
+import { languages, ui, fill, type Lang, type UiKey } from '../../../i18n/ui';
+import { href } from '../../../i18n/paths';
+import {
+  getSortedRecipes,
+  groupByCollection,
+  collectionName,
+  recipeImage,
+  formatMinutes,
+  type Recipe,
+} from '../../../data/recipes';
+
+export async function getStaticPaths() {
+  const recipes = await getSortedRecipes();
+  return languages.flatMap((lang) => recipes.map((recipe) => ({ params: { lang, slug: recipe.id }, props: { recipe } })));
+}
+
+interface Props {
+  recipe: Recipe;
+}
+
+const lang = Astro.params.lang as Lang;
+const t = ui[lang];
+const { recipe } = Astro.props;
+const r = recipe.data;
+const path = `recipes/${recipe.id}/`;
+
+const all = await getSortedRecipes();
+const groups = groupByCollection(all);
+const siblings = all.filter((x) => x.data.collection === r.collection);
+const index = siblings.findIndex((x) => x.id === recipe.id);
+const prev = siblings[index - 1];
+const next = siblings[index + 1];
+const img = recipeImage(recipe, lang);
+
+const meta = [
+  { icon: 'cookie', label: t.makes, value: r.yield?.[lang] },
+  { icon: 'clock', label: t.prep, value: formatMinutes(r.prepMinutes, lang) },
+  { icon: 'oven', label: t.bake, value: formatMinutes(r.bakeMinutes, lang) },
+].filter((m): m is { icon: 'cookie' | 'clock' | 'oven'; label: string; value: string } => Boolean(m.value));
+
+const nutritionRows = r.nutrition
+  ? [
+      { value: r.nutrition.kcal, unit: '', label: t.kcal },
+      { value: r.nutrition.proteinG, unit: ` ${t.gram}`, label: t.protein },
+      { value: r.nutrition.carbsG, unit: ` ${t.gram}`, label: t.carbs },
+      { value: r.nutrition.fatG, unit: ` ${t.gram}`, label: t.fat },
+      { value: r.nutrition.sugarG, unit: ` ${t.gram}`, label: t.sugar },
+    ]
+  : [];
+const allergenText = r.allergens?.map((a) => t[`allergen_${a}` as UiKey]).join(', ');
+const hasNutritionCard = Boolean(r.nutrition || allergenText);
+const hasCards = Boolean(r.storage) || hasNutritionCard;
+---
+
+<BaseLayout lang={lang} title={r.title[lang]} path={path} theme="recipes" description={r.description[lang]}>
+  <RecipeBand lang={lang} path={path} titleIsHeading={false} />
+
+  <main id="main" class="recipe container--reading">
+    <!-- Browse row -->
+    <div class="browse">
+      <details class="browse__menu">
+        <summary>
+          <Icon name="book" />
+          <span>{t.browseRecipes}</span>
+          <svg class="browse__chev" viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg
+          >
+        </summary>
+        <div class="browse__panel">
+          {
+            groups.map((g) => (
+              <div class="browse__group">
+                <p class="browse__group-title">{collectionName(g.id, lang)}</p>
+                <ul>
+                  {g.recipes.map((x) => (
+                    <li>
+                      <a href={href(lang, `recipes/${x.id}/`)} aria-current={x.id === recipe.id ? 'page' : undefined}>
+                        {x.data.title[lang]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+          <a class="browse__all" href={href(lang, 'recipes/')}>{t.allRecipes}</a>
+        </div>
+      </details>
+
+      <nav class="pager" aria-label={t.browseRecipes}>
+        {
+          prev ? (
+            <a class="pager__btn" href={href(lang, `recipes/${prev.id}/`)} aria-label={t.previousRecipe}>
+              <Icon name="arrow-left" />
+            </a>
+          ) : (
+            <span class="pager__btn pager__btn--off" aria-hidden="true">
+              <Icon name="arrow-left" />
+            </span>
+          )
+        }
+        <span class="pager__label">{fill(t.recipeOf, { i: index + 1, n: siblings.length })}</span>
+        {
+          next ? (
+            <a class="pager__btn" href={href(lang, `recipes/${next.id}/`)} aria-label={t.nextRecipe}>
+              <Icon name="arrow-right" />
+            </a>
+          ) : (
+            <span class="pager__btn pager__btn--off" aria-hidden="true">
+              <Icon name="arrow-right" />
+            </span>
+          )
+        }
+      </nav>
+    </div>
+
+    {
+      r.demo && (
+        <p class="demo-note">
+          <span class="card-demo-pill">{t.demoTag}</span>
+          {t.demoRecipe}
+        </p>
+      )
+    }
+
+    <!-- Introduction -->
+    <article>
+      <header class="intro">
+        {
+          img && (
+            <div class:list={['intro__media', { 'intro__media--photo': img.isPhoto }]}>
+              <img src={img.src} alt={img.alt} width="320" height="320" />
+            </div>
+          )
+        }
+        <div class="intro__text">
+          <h1 class="intro__title">{r.title[lang]}</h1>
+          <p class="intro__desc">{r.description[lang]}</p>
+
+          {
+            meta.length > 0 && (
+              <dl class="meta">
+                {meta.map((m) => (
+                  <div class="meta__item">
+                    <Icon name={m.icon} />
+                    <div>
+                      <dt>{m.label}</dt>
+                      <dd>{m.value}</dd>
+                    </div>
+                  </div>
+                ))}
+              </dl>
+            )
+          }
+
+          {
+            r.source && (
+              <p class="source">
+                <Icon name="external" />
+                <span>
+                  {t.originalRecipe}{' '}
+                  <a href={r.source.url} rel="noopener noreferrer">
+                    {r.source.name}
+                  </a>
+                </span>
+              </p>
+            )
+          }
+        </div>
+      </header>
+
+      {
+        r.adaptation && (
+          <section class="adaptation" aria-labelledby="adaptation-title">
+            <h2 id="adaptation-title">{t.myChanges}</h2>
+            <p>{r.adaptation[lang]}</p>
+          </section>
+        )
+      }
+
+      <!-- Ingredients: full width -->
+      <section class="block" aria-labelledby="ingredients-title">
+        <h2 id="ingredients-title" class="block__title">{t.ingredients}</h2>
+        <ul class="ingredients">
+          {r.ingredients.map((i) => <li>{i[lang]}</li>)}
+        </ul>
+      </section>
+
+      <!-- Steps: full width, below ingredients -->
+      <section class="block" aria-labelledby="steps-title">
+        <h2 id="steps-title" class="block__title">{t.steps}</h2>
+        <ol class="steps">
+          {
+            r.steps.map((s) => (
+              <li>
+                {s.title && <strong>{s.title[lang]}. </strong>}
+                {s.text[lang]}
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+
+      <!-- Storage and nutrition: after the steps -->
+      {
+        hasCards && (
+          <div class="info-cards">
+            {r.storage && (
+              <section class="info-card" aria-labelledby="storage-title">
+                <h2 id="storage-title" class="info-card__title">
+                  <Icon name="jar" />
+                  {t.storage}
+                </h2>
+                <p>{r.storage[lang]}</p>
+              </section>
+            )}
+            {hasNutritionCard && (
+              <section class="info-card" aria-labelledby="nutrition-title">
+                <h2 id="nutrition-title" class="info-card__title">
+                  <Icon name="chart" />
+                  {r.nutrition ? t.nutrition : t.allergens}
+                  {r.nutrition && (
+                    <span class="info-card__sub">({fill(t.nutritionPer, { per: r.nutrition.per[lang] })})</span>
+                  )}
+                </h2>
+                {r.nutrition && (
+                  <dl class="nutrition">
+                    {nutritionRows.map((n) => (
+                      <div>
+                        <dt>{n.label}</dt>
+                        <dd>{n.value === undefined ? '—' : `${n.value}${n.unit}`}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {allergenText && (
+                  <p class="allergens">
+                    {r.nutrition && <strong>{t.allergens}: </strong>}
+                    {allergenText}
+                  </p>
+                )}
+              </section>
+            )}
+          </div>
+        )
+      }
+    </article>
+
+    <!-- Previous / next -->
+    <nav class="bottom-nav" aria-label={`${t.previousRecipe} / ${t.nextRecipe}`}>
+      {
+        prev ? (
+          <a class="btn btn--outline" href={href(lang, `recipes/${prev.id}/`)}>
+            <Icon name="arrow-left" />
+            <span>
+              <span class="bottom-nav__hint">{t.previousRecipe}</span>
+              <span class="bottom-nav__name">{prev.data.title[lang]}</span>
+            </span>
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a class="btn btn--plum" href={href(lang, `recipes/${next.id}/`)}>
+            <span>
+              <span class="bottom-nav__hint">{t.nextRecipe}</span>
+              <span class="bottom-nav__name">{next.data.title[lang]}</span>
+            </span>
+            <Icon name="arrow-right" />
+          </a>
+        ) : (
+          <span />
+        )
+      }
+    </nav>
+    <p class="back-all">
+      <a href={href(lang, 'recipes/')}>{t.allRecipes}</a>
+    </p>
+  </main>
+</BaseLayout>
+
+<style>
+  .recipe {
+    padding-top: var(--s-5);
+  }
+
+  /* ---------- Browse row ---------- */
+  .browse {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s-3) var(--s-4);
+    margin-bottom: var(--s-5);
+  }
+
+  .browse__menu {
+    position: relative;
+    flex: 1 1 16rem;
+    max-width: 24rem;
+  }
+
+  .browse__menu summary {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 3.25rem;
+    padding: 0 var(--s-4);
+    border: 1.5px solid var(--line);
+    border-radius: var(--pill);
+    background: var(--white);
+    color: var(--plum-text);
+    font-weight: 700;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .browse__menu summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .browse__menu summary:hover {
+    border-color: #cbbcda;
+  }
+
+  .browse__menu summary :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+    flex: none;
+  }
+
+  .browse__chev {
+    margin-left: auto;
+    transition: transform 0.15s ease;
+  }
+
+  .browse__menu[open] .browse__chev {
+    transform: rotate(180deg);
+  }
+
+  .browse__panel {
+    position: absolute;
+    z-index: 10;
+    top: calc(100% + 0.4rem);
+    left: 0;
+    right: 0;
+    max-height: min(60vh, 26rem);
+    overflow-y: auto;
+    padding: var(--s-3);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--white);
+    box-shadow: 0 16px 40px rgb(43 31 54 / 0.14);
+  }
+
+  .browse__group-title {
+    padding: var(--s-2) var(--s-3) var(--s-1);
+    color: var(--ink-muted);
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .browse__group ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .browse__panel a {
+    display: flex;
+    align-items: center;
+    min-height: 2.875rem;
+    padding: var(--s-1) var(--s-3);
+    border-radius: var(--radius-sm);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .browse__panel a:hover {
+    background: var(--lavender-50);
+  }
+
+  .browse__panel a[aria-current='page'] {
+    background: var(--lavender-100);
+    color: var(--plum-text);
+    font-weight: 700;
+  }
+
+  .browse__panel .browse__all {
+    margin-top: var(--s-2);
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    color: var(--plum-text);
+    font-weight: 700;
+  }
+
+  .pager {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .pager__label {
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+    white-space: nowrap;
+  }
+
+  .pager__btn {
+    display: grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    border: 1.5px solid var(--line);
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--plum-text);
+  }
+
+  .pager__btn:hover {
+    border-color: var(--plum-text);
+  }
+
+  .pager__btn :global(svg) {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .pager__btn--off {
+    opacity: 0.35;
+  }
+
+  .demo-note {
+    margin-bottom: var(--s-5);
+    padding: var(--s-3) var(--s-4);
+    border: 1.5px dashed #d6a3ba;
+    border-radius: var(--radius-sm);
+    background: #fdf5f8;
+    color: var(--ink);
+    font-size: var(--text-sm);
+  }
+
+  .card-demo-pill {
+    display: inline-block;
+    margin-inline-end: var(--s-2);
+    padding: 0 0.5rem;
+    border: 1px dashed var(--rose-600);
+    border-radius: var(--pill);
+    color: var(--rose-700);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Introduction ---------- */
+  .intro {
+    display: grid;
+    gap: var(--s-5);
+    padding-bottom: var(--s-5);
+  }
+
+  .intro__media {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, var(--lavender-50), var(--lavender-100));
+    overflow: hidden;
+  }
+
+  .intro__media img {
+    width: min(42%, 11rem);
+    height: auto;
+  }
+
+  .intro__media--photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .intro__text {
+    display: grid;
+    gap: var(--s-4);
+    align-content: center;
+  }
+
+  .intro__title {
+    color: var(--plum-text);
+    font-size: clamp(1.9rem, 7vw, 2.5rem);
+    font-weight: 900;
+    letter-spacing: -0.015em;
+    line-height: 1.1;
+  }
+
+  .intro__desc {
+    color: var(--ink-muted);
+    font-size: var(--text-lg);
+    line-height: 1.55;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4) var(--s-5);
+  }
+
+  .meta__item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+
+  .meta__item :global(svg) {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    color: var(--rose-600);
+  }
+
+  .meta dt {
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  .meta dd {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .source {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-2);
+    color: var(--ink-muted);
+  }
+
+  .source :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+    margin-top: 0.25rem;
+    color: var(--plum-text);
+  }
+
+  .source a {
+    color: var(--plum-text);
+    font-weight: 700;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.18em;
+  }
+
+  .adaptation {
+    margin-bottom: var(--s-6);
+    padding: var(--s-4) var(--s-5);
+    border-radius: var(--radius);
+    background: var(--lavender-50);
+  }
+
+  .adaptation h2 {
+    margin-bottom: var(--s-1);
+    color: var(--plum-text);
+    font-size: var(--text-base);
+  }
+
+  /* ---------- Ingredients & steps ---------- */
+  .block {
+    padding: var(--s-5) 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .block__title {
+    margin-bottom: var(--s-4);
+    color: var(--plum-text);
+    font-size: clamp(1.45rem, 5vw, 1.7rem);
+    font-weight: 900;
+    letter-spacing: -0.01em;
+  }
+
+  .ingredients {
+    display: grid;
+    gap: var(--s-2);
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-lg);
+  }
+
+  .ingredients li {
+    position: relative;
+    padding-left: 1.6rem;
+    line-height: 1.5;
+  }
+
+  .ingredients li::before {
+    content: '';
+    position: absolute;
+    left: 0.2rem;
+    top: 0.62em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--rose-600);
+  }
+
+  .steps {
+    display: grid;
+    gap: var(--s-4);
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    font-size: var(--text-lg);
+  }
+
+  .steps li {
+    position: relative;
+    padding-left: 2.4rem;
+    line-height: 1.65;
+    counter-increment: step;
+  }
+
+  .steps li::before {
+    content: counter(step) '.';
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: var(--rose-600);
+    font-weight: 900;
+  }
+
+  .steps strong {
+    color: var(--ink);
+  }
+
+  /* ---------- Storage & nutrition ---------- */
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--s-4);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .info-card {
+    padding: var(--s-5);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    background: var(--white);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .info-card__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-2);
+    margin-bottom: var(--s-3);
+    color: var(--plum-text);
+    font-size: var(--text-xl);
+  }
+
+  .info-card__title :global(svg) {
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    color: var(--rose-600);
+  }
+
+  .info-card__sub {
+    color: var(--ink-muted);
+    font-size: var(--text-sm);
+    font-weight: 400;
+  }
+
+  .nutrition {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(5.75rem, 1fr));
+    gap: var(--s-3) var(--s-2);
+    text-align: center;
+  }
+
+  .nutrition div {
+    display: flex;
+    flex-direction: column-reverse;
+    padding: var(--s-2) 0;
+    border-radius: var(--radius-sm);
+    background: var(--lavender-50);
+  }
+
+  .nutrition dd {
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .nutrition dt {
+    padding-inline: var(--s-1);
+    color: var(--ink-muted);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .allergens {
+    margin-top: var(--s-4);
+  }
+
+  /* ---------- Bottom navigation ---------- */
+  .bottom-nav {
+    display: grid;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+
+  .bottom-nav .btn {
+    justify-content: space-between;
+    min-height: 4rem;
+    padding-inline: var(--s-5);
+    border-radius: var(--radius);
+    text-align: left;
+  }
+
+  .bottom-nav .btn--plum {
+    text-align: right;
+  }
+
+  .bottom-nav .btn > span {
+    display: grid;
+  }
+
+  .bottom-nav__hint {
+    font-size: 0.875rem;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  .bottom-nav__name {
+    font-size: var(--text-base);
+  }
+
+  .back-all {
+    margin-top: var(--s-5);
+    text-align: center;
+  }
+
+  .back-all a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    color: var(--plum-text);
+    font-weight: 700;
+    text-underline-offset: 0.18em;
+  }
+
+  /* Desktop: a little more compact, while phones keep the larger reading size. */
+  @media (min-width: 60rem) {
+    .recipe {
+      width: min(100% - 2 * var(--gutter), 48rem);
+    }
+
+    .intro__title {
+      font-size: 2.2rem;
+    }
+
+    .intro__desc,
+    .ingredients,
+    .steps {
+      font-size: var(--text-base);
+    }
+
+    .block {
+      padding: var(--s-5) 0 var(--s-4);
+    }
+
+    .block__title {
+      margin-bottom: var(--s-3);
+      font-size: 1.5rem;
+    }
+
+    .steps {
+      gap: var(--s-3);
+    }
+
+    .info-card {
+      padding: var(--s-4) var(--s-5);
+    }
+
+    .info-card__title {
+      font-size: var(--text-lg);
+    }
+
+    .bottom-nav .btn {
+      min-height: 3.5rem;
+    }
+  }
+
+  @media (min-width: 44rem) {
+    .intro {
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      align-items: center;
+      gap: var(--s-6);
+    }
+
+    .intro__media {
+      aspect-ratio: 1;
+    }
+
+    .intro__media img {
+      width: 62%;
+    }
+
+    .bottom-nav {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,55 @@
+# Builds the site and publishes it to GitHub Pages.
+# Not active until the repository exists on GitHub and Pages is set to "GitHub Actions"
+# (Settings → Pages → Source). Nothing here needs secrets. See docs/DEPLOYMENT.md.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # https://<owner>.github.io/<repository>/ — filled in automatically.
+      SITE_URL: https://${{ github.repository_owner }}.github.io
+      BASE_PATH: /${{ github.event.repository.name }}
+      # The voting Worker's address, e.g. https://mbc-votes.<subdomain>.workers.dev
+      # (repository Settings → Secrets and variables → Actions → Variables). Not a secret.
+      PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+      # Until that variable exists, the site says "Voting isn't open yet" instead of showing the form.
+      PUBLIC_VOTING_NOT_OPEN: ${{ vars.PUBLIC_API_URL == '' }}
+    steps:
+      # Never publish the browser-only demo voting: real votes and comments would be lost.
+      # Either the real voting address is set, or voting is shown as not open yet.
+      - name: Check the voting setting
+        run: |
+          case "$PUBLIC_API_URL" in
+            "") [ "$PUBLIC_VOTING_NOT_OPEN" = "true" ] || exit 1
+                echo "::notice::PUBLIC_API_URL is not set: publishing with \"Voting isn't open yet\"." ;;
+            https://*) echo "Voting API: $PUBLIC_API_URL" ;;
+            *) echo "::error::PUBLIC_API_URL must be the Worker's https:// address (see docs/DEPLOYMENT.md)."; exit 1 ;;
+          esac
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5

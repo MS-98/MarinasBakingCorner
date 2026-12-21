@@ -1,0 +1,75 @@
+# RECIPE TEMPLATE. Copy this file to src/content/recipes/<slug>.yaml and fill it in.
+#
+# The file name becomes the web address: src/content/recipes/pistachio-amaretti.yaml
+# → /en/recipes/pistachio-amaretti/ and /hy/recipes/pistachio-amaretti/
+# Use lowercase letters, digits and hyphens only. Don't rename a file after the QR code is printed.
+#
+# Every text has an English (en) and an Armenian (hy) version; both are required.
+# Fields marked OPTIONAL can be deleted entirely. The page then simply leaves that part out.
+# Never invent a source link, nutrition figure or storage claim: leave the field out instead.
+# EVERY VALUE BELOW IS AN EXAMPLE showing the format. Replace or delete each one.
+#
+# After saving, run `npm run build`: a missing or misspelled field stops the build with a message
+# naming this file and the field.
+
+# Delete this line (or set it to false) once the recipe is real and tested.
+demo: true
+
+# Which collection the recipe belongs to (see src/data/collections.json) and its place in it.
+collection: nor-tari-2027
+order: 1
+
+# OPTIONAL: the matching sweet in src/data/awards.json. Its illustration is used when there is no photo.
+sweetId: pistachio-amaretti
+
+title: { en: "Recipe name", hy: "Բաղադրատոմսի անունը" }
+description:
+  en: "Two or three sentences introducing the sweet."
+  hy: "Երկու-երեք նախադասություն քաղցրիկի մասին։"
+
+# OPTIONAL photo: put the file in public/recipes/ (WebP or JPEG, about 1200 px wide, under 250 KB).
+# photo: recipes/recipe-name.webp
+# photoAlt: { en: "What the photo shows", hy: "Ինչ է երևում լուսանկարում" }
+
+# OPTIONAL details shown under the title.
+yield: { en: "Makes about 24 cookies", hy: "Մոտ 24 թխվածքաբլիթ" }
+prepMinutes: 20          # a number, or text such as "20–25"
+bakeMinutes: "10–12"
+
+# OPTIONAL: where the original recipe came from. The link must be the real page you used.
+source: { name: "Name of the book, website or person", url: "https://…" }
+
+# OPTIONAL: what you changed compared with the original.
+adaptation:
+  en: "My changes: less sugar (80 g instead of 100 g), and 2 minutes longer in the oven."
+  hy: "Իմ փոփոխությունները․ ավելի քիչ շաքար (100 գ-ի փոխարեն 80 գ) և 2 րոպե ավել ջեռոցում։"
+
+# The quantities you actually use. Metric grams and °C, written into the text.
+ingredients:
+  - { en: "100 g unsalted shelled pistachios", hy: "100 գ աղ չպարունակող մաքրած պիստակ" }
+  - { en: "1 egg white", hy: "1 ձվի սպիտակուց" }
+
+# Steps are numbered automatically, in this order. `title` is OPTIONAL for each step.
+steps:
+  - title: { en: "Prepare", hy: "Նախապատրաստում" }
+    text: { en: "Heat the oven to 160 °C …", hy: "Ջեռոցը տաքացրեք մինչև 160 °C …" }
+  - text: { en: "A step without a short title.", hy: "Քայլ առանց վերնագրի։" }
+
+# OPTIONAL storage advice, from your own experience or a reliable source.
+storage:
+  en: "Keep in an airtight tin for up to 2 weeks."
+  hy: "Պահեք հերմետիկ տուփում մինչև 2 շաբաթ։"
+
+# OPTIONAL nutrition ESTIMATE (always labelled "estimate" on the page). See docs/CONTENT_GUIDE.md.
+# Include only the numbers you have calculated; any of the five can be left out.
+# Remove the # signs to use it. Never leave placeholder numbers in: they would be shown.
+# nutrition:
+#   per: { en: "per cookie", hy: "մեկ թխվածքաբլիթի համար" }
+#   kcal: 95
+#   proteinG: 2.5
+#   carbsG: 11
+#   fatG: 4.5
+#   sugarG: 7
+
+# OPTIONAL. Allowed values: nuts, peanuts, egg, milk, gluten, soy, sesame
+allergens: [nuts, egg]
