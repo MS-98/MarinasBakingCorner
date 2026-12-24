@@ -1,7 +1,7 @@
 # Deployment, live checks, rollback and QR code
 
-The website and the voting backend are both live, and **voting is closed** until it is opened on
-purpose (section 3). Everything stays on free plans.
+The website and the voting backend are both live. **Voting was opened on 25 December 2026**
+(section 3); section 3a closes it. Everything stays on free plans.
 
 ---
 
@@ -9,13 +9,13 @@ purpose (section 3). Everything stays on free plans.
 
 | | Address | Database | Voting |
 |---|---|---|---|
-| Website | https://MS-98.github.io/MarinasBakingCorner/ | | shows "Voting isn't open yet" |
-| Real Worker | `https://mbc-votes.marinas-baking-corner.workers.dev` | `mbc-votes` | **closed** |
+| Website | https://MS-98.github.io/MarinasBakingCorner/ | | the voting form (once `VOTING_OPEN` = `true`, section 2) |
+| Real Worker | `https://mbc-votes.marinas-baking-corner.workers.dev` | `mbc-votes` | **open** |
 | Test Worker | `https://mbc-votes-test.marinas-baking-corner.workers.dev` | `mbc-votes-test` | closed (opened only while testing) |
 
 Voting is controlled by **two switches**, and both must be on before guests can vote:
 
-| Switch | Where | Off (now) | On |
+| Switch | Where | Off | On (now) |
 |---|---|---|---|
 | Worker | `"VOTING_OPEN"` in `worker/wrangler.jsonc`, then `npx wrangler deploy` | every vote refused ("voting closed") | votes accepted |
 | Website | GitHub repository variable `VOTING_OPEN` | "Voting isn't open yet", no form | the voting form |
@@ -127,7 +127,7 @@ Safari** and **an Android phone in Chrome**:
 
 - [ ] The QR code opens the language choice; choosing a language opens the homepage.
 - [ ] Scanning again opens the remembered language directly.
-- [ ] Recipe Treasury: list, search, one recipe in each language, previous/next.
+- [ ] Recipe Book: list, search, one recipe in each language, previous/next.
 - [ ] Open a recipe link directly, then refresh it: the page loads (no GitHub 404).
 - [ ] Awards: tick some answers, type a comment, switch language: everything is still filled in.
 - [ ] Send one test vote: the results page opens and shows **1 person has voted**.

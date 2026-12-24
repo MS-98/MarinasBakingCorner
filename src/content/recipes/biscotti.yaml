@@ -1,20 +1,61 @@
-# DEMO RECIPE: placeholder text only. Replace with the tested recipe.
-demo: true
 collection: nor-tari-2027
 order: 7
 sweetId: biscotti
+
 title: { en: "Biscotti", hy: "Բիսկոտի" }
-description: { en: "Demo description. A short introduction to biscotti will go here once the recipe is tested and written up.", hy: "Ցուցադրական նկարագրություն։ Այստեղ կլինի կարճ ներածություն՝ բաղադրատոմսը փորձելուց հետո։" }
+description:
+  en: "Honey and orange biscotti wrapped around a rich filling of dark chocolate and roasted almonds, so every slice shows its chocolate-and-almond center."
+  hy: "Մեղրով և նարնջով բիսկոտի՝ մուգ շոկոլադի և բոված նուշի հարուստ միջուկով, որը երևում է ամեն կտորում։"
+
+yield: { en: "2 loaves (about 110 thin slices)", hy: "2 բոքոն (մոտ 110 բարակ կտոր)" }
+prepMinutes: 40
+bakeMinutes: "25–30"
+
+source: { name: "She Loves Biscotti: Almond Biscotti with Honey", url: "https://www.shelovesbiscotti.com/biscotti-cookies/" }
+adaptation:
+  en: "I followed the recipe exactly, using 80% dark chocolate."
+  hy: "Ճշգրիտ հետևել եմ բաղադրատոմսին՝ օգտագործելով 80% մուգ շոկոլադ։"
+
 ingredients:
-  - { en: "First ingredient (placeholder)", hy: "Առաջին բաղադրիչ (ժամանակավոր)" }
-  - { en: "Second ingredient (placeholder)", hy: "Երկրորդ բաղադրիչ (ժամանակավոր)" }
-  - { en: "A longer placeholder ingredient line, to show how text wraps on a narrow phone screen", hy: "Ավելի երկար ժամանակավոր տող՝ ցույց տալու համար, թե ինչպես է տեքստը տեղավորվում հեռախոսի նեղ էկրանին" }
-  - { en: "Fourth ingredient (placeholder)", hy: "Չորրորդ բաղադրիչ (ժամանակավոր)" }
+  - { heading: true, en: "Dough", hy: "Խմոր" }
+  - { en: "1 kg plain flour", hy: "1 կգ ալյուր" }
+  - { en: "1 teaspoon baking powder", hy: "1 թեյի գդալ փխրեցուցիչ" }
+  - { en: "½ teaspoon baking soda", hy: "½ թեյի գդալ խմելու սոդա" }
+  - { en: "½ teaspoon salt", hy: "½ թեյի գդալ աղ" }
+  - { en: "1 tablespoon unsweetened cocoa powder", hy: "1 ճաշի գդալ կակաոյի փոշի (առանց շաքարի)" }
+  - { en: "½ teaspoon ground cinnamon", hy: "½ թեյի գդալ աղացած դարչին" }
+  - { en: "½ teaspoon ground cloves", hy: "½ թեյի գդալ աղացած մեխակ" }
+  - { en: "4 eggs, at room temperature", hy: "4 ձու, սենյակային ջերմաստիճանի" }
+  - { en: "1 tablespoon orange juice", hy: "1 ճաշի գդալ նարնջի հյութ" }
+  - { en: "1 teaspoon almond extract", hy: "1 թեյի գդալ նշի էքստրակտ" }
+  - { en: "Grated zest of 1 orange", hy: "1 նարնջի քերած կեղև" }
+  - { en: "2 cups (about 680 g) honey, warmed", hy: "2 բաժակ (մոտ 680 գ) մեղր, տաքացրած" }
+  - { heading: true, en: "Filling", hy: "Միջուկ" }
+  - { en: "250 g dark chocolate (80%)", hy: "250 գ մուգ շոկոլադ (80%)" }
+  - { en: "3 cups (about 430 g) roasted almonds, still slightly warm", hy: "3 բաժակ (մոտ 430 գ) բոված նուշ, դեռ թեթևակի տաք" }
+  - { en: "4 tablespoons unsweetened cocoa powder", hy: "4 ճաշի գդալ կակաոյի փոշի (առանց շաքարի)" }
+  - { en: "½ cup (about 170 g) honey, warmed", hy: "½ բաժակ (մոտ 170 գ) մեղր, տաքացրած" }
+  - { en: "1 teaspoon anisette liqueur", hy: "1 թեյի գդալ անիսոնի լիկյոր" }
+  - { en: "1 teaspoon vanilla extract", hy: "1 թեյի գդալ վանիլի էքստրակտ" }
+  - { heading: true, en: "For brushing", hy: "Քսելու համար" }
+  - { en: "1 egg, whisked with 1 tablespoon water", hy: "1 ձու՝ հարած 1 ճաշի գդալ ջրի հետ" }
+
 steps:
-  - title: { en: "Placeholder step", hy: "Ժամանակավոր քայլ" }
-    text: { en: "This demo text shows how an instruction looks on the page.", hy: "Այս ցուցադրական տեքստը ցույց է տալիս, թե ինչպես է քայլը երևում էջում։" }
-  - title: { en: "Another step", hy: "Հաջորդ քայլ" }
-    text: { en: "A longer placeholder instruction, so you can see how a step wraps across several lines on a phone. The tested method will replace it.", hy: "Ավելի երկար ժամանակավոր նկարագրություն, որպեսզի երևա, թե ինչպես է քայլը տեղավորվում մի քանի տողում։ Այն կփոխարինվի փորձված եղանակով։" }
-  - text: { en: "A step without a short title, which is also allowed.", hy: "Քայլ առանց վերնագրի, ինչը նույնպես թույլատրելի է։" }
-  - title: { en: "Final step", hy: "Վերջին քայլ" }
-    text: { en: "Placeholder text for the last step.", hy: "Վերջին քայլի ժամանակավոր տեքստը։" }
+  - title: { en: "Prepare", hy: "Նախապատրաստում" }
+    text: { en: "Heat the oven to 175 °C with the rack in the middle.", hy: "Ջեռոցը տաքացրեք մինչև 175 °C, դարակը դրեք մեջտեղում։" }
+  - title: { en: "Dough", hy: "Խմոր" }
+    text: { en: "Whisk all the dry dough ingredients together in a large bowl. In another bowl, whisk the eggs, orange juice, almond extract and orange zest. Pour them into a well in the dry ingredients, add the warm honey, and mix first with a wooden spoon, then knead for a few minutes by hand in the bowl. Cover and let it rest for about 15 minutes.", hy: "Մեծ ամանի մեջ խառնեք խմորի բոլոր չոր բաղադրիչները։ Մեկ այլ ամանում հարեք ձվերը, նարնջի հյութը, նշի էքստրակտը և նարնջի կեղևը։ Լցրեք չոր բաղադրիչների մեջտեղի փոսի մեջ, ավելացրեք տաք մեղրը, նախ խառնեք փայտե գդալով, ապա մի քանի րոպե ձեռքով հունցեք հենց ամանի մեջ։ Ծածկեք և թողեք մոտ 15 րոպե։" }
+  - title: { en: "Filling", hy: "Միջուկ" }
+    text: { en: "Melt the chocolate in a bowl over a pan of simmering water (or in the microwave in 30-second bursts, stirring each time). Stir in the cocoa, warm honey, anisette, vanilla and almonds.", hy: "Շոկոլադը հալեցրեք եռացող ջրի վրա դրված ամանում (կամ միկրոալիքային վառարանում՝ 30-ական վայրկյան, ամեն անգամ խառնելով)։ Ավելացրեք կակաոն, տաք մեղրը, անիսոնի լիկյորը, վանիլը և նուշը ու խառնեք։" }
+  - title: { en: "Shape", hy: "Ձևավորում" }
+    text: { en: "Divide the dough in half (about 900 g each). Roll one half between two sheets of baking paper to about 35 × 18 cm. Spoon half the filling along the middle, then use the paper to fold the dough over it and seal the filling in completely. Turn the log seam-side down onto a lined baking tray. Repeat with the rest, leaving at least 5 cm between the logs.", hy: "Խմորը բաժանեք երկու մասի (մոտ 900-ական գրամ)։ Մի մասը բացեք թխելու թղթի երկու թերթի միջև՝ մոտ 35 × 18 սմ չափով։ Միջուկի կեսը դրեք մեջտեղով մեկ, ապա թղթի օգնությամբ ծալեք խմորը միջուկի վրա և ամբողջությամբ փակեք։ Ձողը կարով դեպի ներքև դրեք թուղթ փռած սկուտեղին։ Կրկնեք մնացածի հետ՝ ձողերի միջև թողնելով առնվազն 5 սմ։" }
+  - title: { en: "Bake", hy: "Թխում" }
+    text: { en: "Brush the logs with the egg wash and bake for 25–30 minutes, until golden brown and firm.", hy: "Ձողերին քսեք հարած ձուն և թխեք 25–30 րոպե, մինչև ոսկեդարչնագույն դառնան և պնդանան։" }
+  - title: { en: "Cool and slice", hy: "Սառեցում և կտրատում" }
+    text: { en: "Cool on the tray for 15 minutes, then completely on a rack. They slice best the next day: wrap the cooled loaves and leave them at room temperature overnight, then cut them with one sharp downward stroke into thin slices.", hy: "Թողեք սկուտեղի վրա 15 րոպե, ապա ամբողջովին սառեցրեք ցանցի վրա։ Ավելի հեշտ է կտրել հաջորդ օրը. սառած բոքոնները փաթաթեք և թողեք սենյակային ջերմաստիճանում մինչև առավոտ, ապա սուր դանակով, մեկ վճռական շարժումով, կտրեք բարակ կտորների։" }
+
+storage:
+  en: "Well wrapped, the loaves keep at room temperature for about a week. They can also be frozen for up to 2 months."
+  hy: "Լավ փաթաթված բոքոնները սենյակային ջերմաստիճանում պահվում են մոտ մեկ շաբաթ։ Կարելի է նաև սառեցնել մինչև 2 ամիս։"
+
+allergens: [gluten, egg, nuts]

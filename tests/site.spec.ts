@@ -23,7 +23,7 @@ test('deep link works under the subpath, and the language switch keeps the page'
   await expect(page.locator('h1')).toHaveText('Biscotti');
 });
 
-test('recipe page order: intro, ingredients, steps, then storage and nutrition', async ({ page }) => {
+test('recipe page order: intro, ingredients, steps, then storage and allergens', async ({ page }) => {
   await page.goto(`${B}en/recipes/pistachio-amaretti/`);
   const y = async (sel: string) => (await page.locator(sel).first().boundingBox())!.y;
   const title = await y('h1');
@@ -41,11 +41,108 @@ test('recipe page order: intro, ingredients, steps, then storage and nutrition',
 });
 
 test('optional recipe sections are left out when missing', async ({ page }) => {
-  await page.goto(`${B}en/recipes/biscotti/`);
+  await page.goto(`${B}en/recipes/florentines/`);
   await expect(page.locator('#storage-title')).toHaveCount(0);
-  await expect(page.locator('#nutrition-title')).toHaveCount(0);
+  await page.goto(`${B}en/recipes/checkerboard/`);
   await expect(page.locator('.source')).toHaveCount(0);
-  await expect(page.locator('.meta')).toHaveCount(0);
+});
+
+test('the Gingerbread recipe is complete in both languages', async ({ page }) => {
+  await page.goto(`${B}en/recipes/gingerbread/`);
+  await expect(page.locator('.ingredients li')).toHaveCount(9);
+  await expect(page.locator('.ingredients')).toContainText('160 g butter');
+  await expect(page.locator('.ingredients')).toContainText('Up to 700 g all-purpose flour');
+  await expect(page.locator('.steps li')).toHaveCount(10);
+  await expect(page.locator('.steps')).toContainText('You may not need all 700 g.');
+  await expect(page.locator('#storage-title')).toHaveCount(1);
+  await expect(page.locator('.source a')).toHaveAttribute('href', 'https://www.instagram.com/tv/CIlAYOMIrHo/');
+  await page.goto(`${B}hy/recipes/gingerbread/`);
+  await expect(page.locator('.ingredients')).toContainText('160 գ կարագ');
+  await expect(page.locator('.steps li')).toHaveCount(10);
+});
+
+test('the Linzer recipe is complete, credited and marked as our adapted version', async ({ page }) => {
+  await page.goto(`${B}en/recipes/linzer/`);
+  await expect(page.locator('h1')).toHaveText('Hazelnut Linzer Cookies');
+  await expect(page.locator('.ingredients li:not(.ingredients__group)')).toHaveCount(11);
+  await expect(page.locator('.steps li')).toHaveCount(13);
+  await expect(page.locator('.source a')).toHaveAttribute('href', 'https://www.epicurious.com/recipes/food/views/linzer-cookies-233295');
+  await expect(page.getByText(/our adapted New Year version/)).toBeVisible();
+  await expect(page.getByText(/24 cookies/)).toHaveCount(0);
+  await expect(page.locator('#storage-title')).toHaveCount(1);
+  await page.goto(`${B}hy/recipes/linzer/`);
+  await expect(page.locator('h1')).toHaveText('Պնդուկով լինցեր');
+  await expect(page.locator('.steps li')).toHaveCount(13);
+});
+
+test('the Florentine recipe is complete in both languages', async ({ page }) => {
+  await page.goto(`${B}en/recipes/florentines/`);
+  await expect(page.locator('#coming-soon-title')).toHaveCount(0);
+  await expect(page.locator('.ingredients li')).toHaveCount(7);
+  await expect(page.locator('.ingredients')).toContainText('150 g sliced almonds');
+  await expect(page.locator('.steps li')).toHaveCount(7);
+  await expect(page.locator('.steps')).toContainText('Bake at 160 °C for about 25 minutes');
+  await expect(page.locator('.source a')).toHaveAttribute('href', 'https://www.tiktok.com/@miyyo_ware/video/7593194157833735432');
+  await page.goto(`${B}hy/recipes/florentines/`);
+  await expect(page.locator('.ingredients li')).toHaveCount(7);
+  await expect(page.locator('.ingredients')).toContainText('150 գ նշի թերթիկներ');
+  await expect(page.locator('.steps li')).toHaveCount(7);
+});
+
+test('the recipe section is called Recipe Book in both languages', async ({ page }) => {
+  for (const [lang, name] of [['en', 'Recipe Book'], ['hy', 'Բաղադրատոմսերի գիրք']]) {
+    await page.goto(`${B}${lang}/recipes/`);
+    await expect(page.locator('h1')).toHaveText(name);
+    await page.goto(`${B}${lang}/`);
+    await expect(page.getByText(name).first()).toBeVisible();
+  }
+});
+
+test('the Armenian homepage greets with Շնորհավոր Նոր Տարի!', async ({ page }) => {
+  await page.goto(`${B}hy/`);
+  await expect(page.getByText('Շնորհավոր Նոր Տարի!')).toBeVisible();
+  await expect(page.getByText('Շնորհավոր Ամանոր')).toHaveCount(0);
+});
+
+test('real content only: no demo banner, no placeholder text, no nutrition numbers', async ({ page }) => {
+  await page.goto(`${B}en/recipes/`);
+  await expect(page.locator('.demo-banner')).toHaveCount(0);
+  await expect(page.locator('.card__demo')).toHaveCount(0);
+  await expect(page.locator('.card__soon')).toHaveCount(0);
+  const links = await page.locator('.cards a').evaluateAll((as) => as.map((a) => (a as HTMLAnchorElement).pathname));
+  expect(links).toHaveLength(8);
+  for (const lang of ['en', 'hy']) {
+    for (const link of links) {
+      const res = await page.goto(link.replace('/en/', `/${lang}/`));
+      expect(res?.status(), link).toBe(200);
+      await expect(page.locator('.demo-note')).toHaveCount(0);
+      await expect(page.locator('dl.nutrition')).toHaveCount(0);
+      await expect(page.locator('#coming-soon-title')).toHaveCount(0);
+      await expect(page.locator('#ingredients-title')).toHaveCount(1);
+      await expect(page.locator('#steps-title')).toHaveCount(1);
+      await expect(page.getByText(/placeholder|ժամանակավոր/i)).toHaveCount(0);
+      await expect(page.locator('.intro__media img')).toHaveJSProperty('complete', true);
+      expect(await page.locator('.intro__media img').evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+      await page.setViewportSize({ width: 320, height: 740 });
+      await expectNoHorizontalScroll(page, `${lang} ${link}`);
+      await page.setViewportSize({ width: 1280, height: 720 });
+    }
+  }
+});
+
+test('the voting page lists the eight final sweets, each with its illustration', async ({ page }) => {
+  await page.goto(`${B}en/awards/`);
+  const names = await page.locator('#q-favorite .choice__name').allTextContents();
+  expect(names).toEqual([
+    'Pistachio Amaretti', 'Basler Brunsli', 'Linzers', 'Checkerboard Cookies',
+    'Florentines', 'Gingerbread', 'Biscotti', 'Marshmallows',
+  ]);
+  const imgs = page.locator('#q-favorite .choice img');
+  for (const img of await imgs.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect(img).toHaveJSProperty('complete', true);
+    expect(await img.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
 });
 
 test('recipe search filters the list', async ({ page }) => {
@@ -157,7 +254,10 @@ const pages: [string, string, boolean?][] = [
   ['recipes-hy', 'hy/recipes/'],
   ['recipe-en', 'en/recipes/pistachio-amaretti/'],
   ['recipe-hy', 'hy/recipes/pistachio-amaretti/'],
-  ['recipe-minimal-en', 'en/recipes/biscotti/'],
+  ['recipe-groups-hy', 'hy/recipes/checkerboard/'],
+  ['recipe-gingerbread-en', 'en/recipes/gingerbread/'],
+  ['recipe-linzer-hy', 'hy/recipes/linzer/'],
+  ['recipe-florentines-hy', 'hy/recipes/florentines/'],
 ];
 
 for (const width of [320, 375, 1280]) {

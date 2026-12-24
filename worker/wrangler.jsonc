@@ -26,7 +26,7 @@
     "ALLOWED_ORIGINS": "https://ms-98.github.io",
     // "false" refuses every vote; totals stay readable. Change to "true" and redeploy only when
     // following "Opening voting" in docs/DEPLOYMENT.md.
-    "VOTING_OPEN": "false",
+    "VOTING_OPEN": "true",
     // Submissions accepted per hour from one network (relatives on the same Wi-Fi share one address).
     "RATE_LIMIT_PER_HOUR": "30"
   },

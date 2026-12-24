@@ -223,9 +223,32 @@ const canClear = q.type === 'single' && !q.required;
   }
 
   .choice__name {
+    max-width: 100%;
     font-size: var(--text-sm);
     font-weight: 700;
     line-height: 1.25;
+    /* Last resort only: a word wider than the tile breaks instead of being cut off. */
+    overflow-wrap: break-word;
+  }
+
+  /* Very narrow phones (320px): a little more room, so long Armenian words such as
+     «թխվածքաբլիթ» stay whole. */
+  @media (max-width: 22.5rem) {
+    .question {
+      padding-inline: var(--s-3);
+    }
+
+    .choices {
+      gap: var(--s-2);
+    }
+
+    .choice {
+      padding-inline: var(--s-1);
+    }
+
+    .choice__name {
+      font-size: 0.95rem;
+    }
   }
 
   .choice__mark {

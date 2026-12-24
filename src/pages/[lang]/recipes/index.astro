@@ -55,7 +55,8 @@ const countText = recipes.length === 1 ? t.recipeCountOne : fill(t.recipeCountMa
           const searchText = [
             r.data.title[lang],
             r.data.description[lang],
-            ...r.data.ingredients.map((i) => i[lang]),
+            // A coming-soon recipe may hold an unpublished draft: keep its ingredients out of the page.
+            ...(r.data.comingSoon ? [] : r.data.ingredients.map((i) => i[lang])),
           ].join(' ');
           return (
             <li data-search={searchText} data-collection={r.data.collection}>
@@ -69,6 +70,7 @@ const countText = recipes.length === 1 ? t.recipeCountOne : fill(t.recipeCountMa
                   <span class="card__meta">
                     {collectionName(r.data.collection, lang)}
                     {r.data.demo && <span class="card__demo">{t.demoTag}</span>}
+                    {r.data.comingSoon && <span class="card__soon">{t.recipeComingSoonTag}</span>}
                   </span>
                 </span>
               </a>
@@ -248,6 +250,15 @@ const countText = recipes.length === 1 ? t.recipeCountOne : fill(t.recipeCountMa
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.02em;
+  }
+
+  .card__soon {
+    padding: 0 0.55rem;
+    border-radius: var(--pill);
+    background: var(--lavender-100);
+    color: var(--plum-text);
+    font-weight: 700;
+    font-size: 0.8rem;
   }
 
   .empty {

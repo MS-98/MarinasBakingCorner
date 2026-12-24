@@ -25,7 +25,7 @@ const en = {
   homeGreeting: 'Happy New Year!',
   homeTagline: "Favorite tested recipes and this year's Nor Tari sweets.",
   giftBoxLabel: 'A gift box with eight sweets',
-  recipesTitle: 'Recipe Treasury',
+  recipesTitle: 'Recipe Book',
   recipesCardText: 'The recipes behind the sweets',
   awardsTitle: 'Nor Tari Cookie Awards',
   awardsCardText: 'Vote for your favorite sweets',
@@ -117,6 +117,9 @@ const en = {
   allergen_soy: 'soy',
   allergen_sesame: 'sesame',
   demoRecipe: 'Demo recipe: placeholder text, not a tested recipe.',
+  recipeComingSoon: 'Full recipe steps coming soon.',
+  recipeComingSoonText: 'The ingredients and method will be added here shortly.',
+  recipeComingSoonTag: 'Coming soon',
   footerNote: 'Baked and written with care.',
 };
 
@@ -134,10 +137,10 @@ const hy: Record<UiKey, string> = {
   demoTag: 'Ցուցադրական',
 
   homeDescription: 'Մարինայի սիրելի, փորձված բաղադրատոմսերը և ամանորյա քաղցրիկների մրցանակները։',
-  homeGreeting: 'Շնորհավոր Ամանոր',
+  homeGreeting: 'Շնորհավոր Նոր Տարի!',
   homeTagline: 'Սիրելի, փորձված բաղադրատոմսեր և այս տարվա ամանորյա քաղցրիկները։',
   giftBoxLabel: 'Նվերի տուփ՝ ութ քաղցրիկով',
-  recipesTitle: 'Բաղադրատոմսերի գանձարան',
+  recipesTitle: 'Բաղադրատոմսերի գիրք',
   recipesCardText: 'Քաղցրիկների բաղադրատոմսերը',
   awardsTitle: 'Ամանորյա քաղցրիկների մրցանակներ',
   awardsCardText: 'Քվեարկեք ձեր սիրելի քաղցրիկների օգտին',
@@ -229,6 +232,9 @@ const hy: Record<UiKey, string> = {
   allergen_soy: 'սոյա',
   allergen_sesame: 'քունջութ',
   demoRecipe: 'Ցուցադրական բաղադրատոմս․ տեքստը ժամանակավոր է, սա փորձված բաղադրատոմս չէ։',
+  recipeComingSoon: 'Պատրաստման ամբողջական քայլերը շուտով կավելացվեն։',
+  recipeComingSoonText: 'Բաղադրիչներն ու պատրաստման եղանակը շուտով կհայտնվեն այստեղ։',
+  recipeComingSoonTag: 'Շուտով',
   footerNote: 'Թխված և գրված սիրով։',
 };
 

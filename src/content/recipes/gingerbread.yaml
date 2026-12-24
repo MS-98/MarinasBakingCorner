@@ -1,20 +1,54 @@
-# DEMO RECIPE: placeholder text only. Replace with the tested recipe.
-demo: true
 collection: nor-tari-2027
 order: 6
 sweetId: gingerbread
+
 title: { en: "Gingerbread", hy: "Կոճապղպեղով թխվածքաբլիթ" }
-description: { en: "Demo description. A short introduction to gingerbread will go here once the recipe is tested and written up.", hy: "Ցուցադրական նկարագրություն։ Այստեղ կլինի կարճ ներածություն՝ բաղադրատոմսը փորձելուց հետո։" }
+description:
+  en: "Spiced gingerbread trees decorated with a white icing garland and colorful sprinkles: the most festive cookie in the box."
+  hy: "Համեմունքներով կոճապղպեղով տոնածառիկներ՝ զարդարված սպիտակ գլազուրի գիրլյանդով և գունավոր շաքարե գնդիկներով։ Տուփի ամենատոնական թխվածքաբլիթը։"
+
+bakeMinutes: 7
+
+source: { name: "@deviatkina.ann on Instagram", url: "https://www.instagram.com/tv/CIlAYOMIrHo/" }
+adaptation:
+  en: "I followed this recipe exactly."
+  hy: "Ճշգրիտ հետևել եմ այս բաղադրատոմսին։"
+
 ingredients:
-  - { en: "First ingredient (placeholder)", hy: "Առաջին բաղադրիչ (ժամանակավոր)" }
-  - { en: "Second ingredient (placeholder)", hy: "Երկրորդ բաղադրիչ (ժամանակավոր)" }
-  - { en: "A longer placeholder ingredient line, to show how text wraps on a narrow phone screen", hy: "Ավելի երկար ժամանակավոր տող՝ ցույց տալու համար, թե ինչպես է տեքստը տեղավորվում հեռախոսի նեղ էկրանին" }
-  - { en: "Fourth ingredient (placeholder)", hy: "Չորրորդ բաղադրիչ (ժամանակավոր)" }
+  - { en: "400 g sugar", hy: "400 գ շաքարավազ" }
+  - { en: "160 ml boiling water", hy: "160 մլ եռման ջուր" }
+  - { en: "160 g butter", hy: "160 գ կարագ" }
+  - { en: "3 teaspoons ground cinnamon", hy: "3 թեյի գդալ աղացած դարչին" }
+  - { en: "3 teaspoons ground ginger", hy: "3 թեյի գդալ աղացած կոճապղպեղ" }
+  - { en: "1 teaspoon baking soda", hy: "1 թեյի գդալ խմելու սոդա" }
+  - { en: "½ teaspoon salt", hy: "½ թեյի գդալ աղ" }
+  - { en: "1 large egg", hy: "1 խոշոր ձու" }
+  - { en: "Up to 700 g all-purpose flour (you may not need it all)", hy: "Մինչև 700 գ ալյուր (հնարավոր է՝ ամբողջը պետք չգա)" }
+
 steps:
-  - title: { en: "Placeholder step", hy: "Ժամանակավոր քայլ" }
-    text: { en: "This demo text shows how an instruction looks on the page.", hy: "Այս ցուցադրական տեքստը ցույց է տալիս, թե ինչպես է քայլը երևում էջում։" }
-  - title: { en: "Another step", hy: "Հաջորդ քայլ" }
-    text: { en: "A longer placeholder instruction, so you can see how a step wraps across several lines on a phone. The tested method will replace it.", hy: "Ավելի երկար ժամանակավոր նկարագրություն, որպեսզի երևա, թե ինչպես է քայլը տեղավորվում մի քանի տողում։ Այն կփոխարինվի փորձված եղանակով։" }
-  - text: { en: "A step without a short title, which is also allowed.", hy: "Քայլ առանց վերնագրի, ինչը նույնպես թույլատրելի է։" }
-  - title: { en: "Final step", hy: "Վերջին քայլ" }
-    text: { en: "Placeholder text for the last step.", hy: "Վերջին քայլի ժամանակավոր տեքստը։" }
+  - title: { en: "Caramel", hy: "Կարամել" }
+    text: { en: "Put the sugar in a deep, heavy-bottomed saucepan over medium heat. Wait until the sugar at the edges melts, then gently push the unmelted sugar towards the middle. Keep going until it has all melted and turned a nice amber colour.", hy: "Շաքարավազը լցրեք խոր, հաստ հատակով կաթսայի մեջ և դրեք միջին կրակին։ Սպասեք, մինչև եզրերի շաքարը հալվի, ապա չհալված շաքարը զգուշորեն հրեք դեպի մեջտեղ։ Շարունակեք, մինչև ամբողջը հալվի և գեղեցիկ սաթագույն դառնա։" }
+  - title: { en: "Water", hy: "Ջուր" }
+    text: { en: "Carefully pour in the boiling water and stir until mixed. It will bubble and steam strongly.", hy: "Զգուշորեն լցրեք եռման ջուրը և խառնեք, մինչև միանա։ Խառնուրդը ուժեղ կեռա ու գոլորշի կարձակի։" }
+  - title: { en: "Butter", hy: "Կարագ" }
+    text: { en: "Once it is mixed, add the butter and stir until it melts.", hy: "Երբ խառնուրդը միատարր դառնա, ավելացրեք կարագը և խառնեք, մինչև հալվի։" }
+  - title: { en: "Spices", hy: "Համեմունքներ" }
+    text: { en: "Mix the cinnamon, ginger, baking soda and salt together, then add them to the pan and stir. It may bubble up.", hy: "Դարչինը, կոճապղպեղը, սոդան և աղը խառնեք իրար, ապա ավելացրեք կաթսայի մեջ և խառնեք։ Խառնուրդը կարող է փրփրել ու բարձրանալ։" }
+  - title: { en: "Cool", hy: "Սառեցում" }
+    text: { en: "Take the pan off the heat and let it cool slightly.", hy: "Կաթսան վերցրեք կրակից և թողեք, որ մի փոքր սառչի։" }
+  - title: { en: "Egg", hy: "Ձու" }
+    text: { en: "Add the egg and mix well.", hy: "Ավելացրեք ձուն և լավ խառնեք։" }
+  - title: { en: "Flour", hy: "Ալյուր" }
+    text: { en: "Add the flour gradually, mixing in the same pan. When it becomes too stiff to stir, turn it out onto the work surface and knead by hand, adding flour only until the dough is soft and slightly sticky. You may not need all 700 g.", hy: "Ալյուրն ավելացրեք աստիճանաբար՝ խառնելով նույն կաթսայի մեջ։ Երբ խառնելը դժվարանա, խմորը հանեք աշխատանքային մակերեսին և հունցեք ձեռքով՝ ալյուր ավելացնելով միայն այնքան, մինչև խմորը փափուկ և թեթևակի կպչուն դառնա։ Հնարավոր է՝ ամբողջ 700 գրամը պետք չգա։" }
+  - title: { en: "Chill", hy: "Սառնարան" }
+    text: { en: "Wrap the dough and chill it for at least 6 hours, preferably overnight.", hy: "Խմորը փաթաթեք և դրեք սառնարան առնվազն 6 ժամով, ավելի լավ է՝ ամբողջ գիշեր։" }
+  - title: { en: "Roll and cut", hy: "Բացում և կտրում" }
+    text: { en: "Heat the oven to 180 °C. Roll out the dough and cut out shapes.", hy: "Ջեռոցը տաքացրեք մինչև 180 °C։ Խմորը բացեք և կտրեք ձևեր։" }
+  - title: { en: "Bake", hy: "Թխում" }
+    text: { en: "Bake at 180 °C for about 7 minutes.", hy: "Թխեք 180 °C-ում մոտ 7 րոպե։" }
+
+storage:
+  en: "Once completely cool (and any icing has set), keep them in an airtight container at room temperature and enjoy within about a week."
+  hy: "Ամբողջովին սառչելուց (և գլազուրը, եթե կա, չորանալուց) հետո պահեք հերմետիկ տարայում՝ սենյակային ջերմաստիճանում, և կերեք մոտ մեկ շաբաթվա ընթացքում։"
+
+allergens: [gluten, egg, milk]

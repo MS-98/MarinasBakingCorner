@@ -103,8 +103,8 @@ test('when sending fails, nothing is lost; Try again sends it once', async ({ pa
   await fresh(page);
   const before = (await apiResults(page)).totalRespondents;
   await page.goto(`${B}en/awards/`);
-  await page.locator('#q-least label', { hasText: 'Meltaways' }).click();
-  await page.locator('#comment-meltaways').fill(`Too sweet ${SECRET}`);
+  await page.locator('#q-least label', { hasText: 'Marshmallows' }).click();
+  await page.locator('#comment-marshmallows').fill(`Too sweet ${SECRET}`);
 
   // 1) The network is down: the request never reaches the server.
   await page.route(`${API}/api/votes`, (route) => route.abort('internetdisconnected'));
@@ -112,8 +112,8 @@ test('when sending fails, nothing is lost; Try again sends it once', async ({ pa
   await expect(page.locator('#vote-error')).toBeVisible();
   await expect(page.locator('#vote-error')).toContainText('could not be sent');
   await expect(page.locator('#vote-submit')).toHaveText(/Try again/);
-  await expect(page.locator('#q-least input[value="meltaways"]')).toBeChecked();
-  await expect(page.locator('#comment-meltaways')).toHaveValue(`Too sweet ${SECRET}`);
+  await expect(page.locator('#q-least input[value="marshmallows"]')).toBeChecked();
+  await expect(page.locator('#comment-marshmallows')).toHaveValue(`Too sweet ${SECRET}`);
   await expect(page).toHaveURL(/awards/);
 
   // 2) The vote reaches the server, but the reply is lost on the way back.

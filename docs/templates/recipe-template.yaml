@@ -44,7 +44,13 @@ adaptation:
   en: "My changes: less sugar (80 g instead of 100 g), and 2 minutes longer in the oven."
   hy: "Իմ փոփոխությունները․ ավելի քիչ շաքար (100 գ-ի փոխարեն 80 գ) և 2 րոպե ավել ջեռոցում։"
 
+# OPTIONAL while the method is not written yet: shows "Full recipe steps coming soon." instead of the
+# ingredients and steps below, which may then be left out or kept as a hidden draft (mark unconfirmed
+# values with [[...]]: the build will not publish them). Delete this line once they are complete.
+# comingSoon: true
+
 # The quantities you actually use. Metric grams and °C, written into the text.
+# A line with `heading: true` is a small group title, e.g. - { heading: true, en: "Filling", hy: "Միջուկ" }
 ingredients:
   - { en: "100 g unsalted shelled pistachios", hy: "100 գ աղ չպարունակող մաքրած պիստակ" }
   - { en: "1 egg white", hy: "1 ձվի սպիտակուց" }

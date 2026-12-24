@@ -11,6 +11,10 @@ const recipes = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/recipes' }),
   schema: z.object({
     demo: z.boolean().default(false),
+    // The written method is not ready yet: the page shows a "Full recipe steps coming soon" note
+    // instead of the ingredients and steps. They may be left out, or kept as an unpublished draft:
+    // while comingSoon is true they are never shown or included in the site.
+    comingSoon: z.boolean().default(false),
     collection: z.string(),
     order: z.number(),
     sweetId: z.string().optional(), // links to a sweet in awards.json (used for the icon)
@@ -23,8 +27,9 @@ const recipes = defineCollection({
     bakeMinutes: z.union([z.number(), z.string()]).optional(),
     source: z.object({ name: z.string().min(1), url: z.url() }).optional(),
     adaptation: text.optional(),
-    ingredients: z.array(text).min(1),
-    steps: z.array(z.object({ title: text.optional(), text })).min(1),
+    // `heading: true` makes an item a small group title (e.g. "For the filling") instead of an ingredient.
+    ingredients: z.array(text.extend({ heading: z.boolean().optional() })).default([]),
+    steps: z.array(z.object({ title: text.optional(), text })).default([]),
     storage: text.optional(),
     nutrition: z
       .object({
@@ -37,6 +42,16 @@ const recipes = defineCollection({
       })
       .optional(),
     allergens: z.array(z.enum(['nuts', 'peanuts', 'egg', 'milk', 'gluten', 'soy', 'sesame'])).optional(),
+  }).superRefine((r, ctx) => {
+    if (r.comingSoon) return;
+    // A draft marks anything still to be confirmed with [[...]]; such a recipe cannot be published.
+    const pending = JSON.stringify(r).match(/\[\[[^\]]*\]\]/);
+    if (pending)
+      ctx.addIssue({ code: 'custom', message: `still has an unconfirmed value ${pending[0]}: fill it in (or set comingSoon: true)` });
+    if (!r.ingredients.some((i) => !i.heading))
+      ctx.addIssue({ code: 'custom', path: ['ingredients'], message: 'add at least one ingredient (or set comingSoon: true)' });
+    if (r.steps.length === 0)
+      ctx.addIssue({ code: 'custom', path: ['steps'], message: 'add at least one step (or set comingSoon: true)' });
   }),
 });
 

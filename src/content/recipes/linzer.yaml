@@ -1,21 +1,64 @@
-# DEMO RECIPE: placeholder text only. Replace with the tested recipe.
-demo: true
 collection: nor-tari-2027
 order: 3
 sweetId: linzer
-title: { en: "Linzers", hy: "Լինցեր" }
-description: { en: "Demo description. A short introduction to linzers will go here once the recipe is tested and written up.", hy: "Ցուցադրական նկարագրություն։ Այստեղ կլինի կարճ ներածություն՝ բաղադրատոմսը փորձելուց հետո։" }
+
+title: { en: "Hazelnut Linzer Cookies", hy: "Պնդուկով լինցեր" }
+description:
+  en: "Tender, buttery hazelnut sandwich cookies with a heart-shaped window of cranberry–blueberry filling and a snowy dusting of powdered sugar."
+  hy: "Նուրբ, կարագով պնդուկե զույգ թխվածքաբլիթներ՝ լոռամրգի և հապալասի միջուկով սրտաձև պատուհանիկով և ձյան պես սպիտակ շաքարափոշով։"
+
+bakeMinutes: "10–15"
+
+source: { name: "Gourmet, November 2005 (on Epicurious)", url: "https://www.epicurious.com/recipes/food/views/linzer-cookies-233295" }
+adaptation:
+  en: "This is our adapted New Year version of the Gourmet recipe. The cranberry–blueberry fruit spread, the scalloped cutters with heart-shaped windows and the powdered-sugar tops are our own choices, not part of the original, and we make a smaller batch than the original recipe."
+  hy: "Սա Gourmet-ի բաղադրատոմսի մեր հարմարեցված Ամանորյա տարբերակն է։ Լոռամրգի և հապալասի մրգային քսուքը, ատամնավոր եզրերով կտրիչները՝ սրտաձև պատուհաններով, և շաքարափոշով ցանված վերին կեսերը մեր ընտրությունն են և բնօրինակի մաս չեն կազմում։ Մենք նաև պատրաստում ենք ավելի փոքր խմբաքանակ, քան բնօրինակ բաղադրատոմսում է։"
+
 ingredients:
-  - { en: "First ingredient (placeholder)", hy: "Առաջին բաղադրիչ (ժամանակավոր)" }
-  - { en: "Second ingredient (placeholder)", hy: "Երկրորդ բաղադրիչ (ժամանակավոր)" }
-  - { en: "A longer placeholder ingredient line, to show how text wraps on a narrow phone screen", hy: "Ավելի երկար ժամանակավոր տող՝ ցույց տալու համար, թե ինչպես է տեքստը տեղավորվում հեռախոսի նեղ էկրանին" }
-  - { en: "Fourth ingredient (placeholder)", hy: "Չորրորդ բաղադրիչ (ժամանակավոր)" }
+  - { heading: true, en: "Dough", hy: "Խմոր" }
+  - { en: "85 g hazelnuts", hy: "85 գ պնդուկ" }
+  - { en: "100 g light brown sugar, divided (50 g + 50 g)", hy: "100 գ բաց դարչնագույն շաքար՝ բաժանված (50 գ + 50 գ)" }
+  - { en: "About 315 g all-purpose flour", hy: "Մոտ 315 գ ալյուր" }
+  - { en: "227 g unsalted butter, softened", hy: "227 գ չաղած կարագ, փափկացրած" }
+  - { en: "1 large egg", hy: "1 խոշոր ձու" }
+  - { en: "½ teaspoon baking powder", hy: "½ թեյի գդալ փխրեցուցիչ" }
+  - { en: "½ teaspoon salt", hy: "½ թեյի գդալ աղ" }
+  - { en: "¼ teaspoon ground cinnamon", hy: "¼ թեյի գդալ աղացած դարչին" }
+  - { en: "1 teaspoon vanilla extract", hy: "1 թեյի գդալ վանիլի էքստրակտ" }
+  - { heading: true, en: "Filling and topping", hy: "Միջուկ և զարդարում" }
+  - { en: "St. Dalfour Cranberry–Blueberry fruit spread, as needed", hy: "St. Dalfour լոռամրգի և հապալասի մրգային քսուք՝ ըստ անհրաժեշտության" }
+  - { en: "Powdered sugar, for dusting the tops", hy: "Շաքարափոշի՝ վերին կեսերին ցանելու համար" }
+
 steps:
-  - title: { en: "Placeholder step", hy: "Ժամանակավոր քայլ" }
-    text: { en: "This demo text shows how an instruction looks on the page.", hy: "Այս ցուցադրական տեքստը ցույց է տալիս, թե ինչպես է քայլը երևում էջում։" }
-  - title: { en: "Another step", hy: "Հաջորդ քայլ" }
-    text: { en: "A longer placeholder instruction, so you can see how a step wraps across several lines on a phone. The tested method will replace it.", hy: "Ավելի երկար ժամանակավոր նկարագրություն, որպեսզի երևա, թե ինչպես է քայլը տեղավորվում մի քանի տողում։ Այն կփոխարինվի փորձված եղանակով։" }
-  - text: { en: "A step without a short title, which is also allowed.", hy: "Քայլ առանց վերնագրի, ինչը նույնպես թույլատրելի է։" }
-  - title: { en: "Final step", hy: "Վերջին քայլ" }
-    text: { en: "Placeholder text for the last step.", hy: "Վերջին քայլի ժամանակավոր տեքստը։" }
-storage: { en: "Placeholder: storage advice will be added after testing.", hy: "Ժամանակավոր տեքստ․ պահպանման խորհուրդները կավելացվեն փորձելուց հետո։" }
+  - title: { en: "Roast the hazelnuts", hy: "Պնդուկի բովում" }
+    text: { en: "Roast the hazelnuts at 175 °C for about 6 minutes. Rub off the loose skins and let the nuts cool.", hy: "Պնդուկը բովեք 175 °C ջեռոցում մոտ 6 րոպե։ Շփելով հեռացրեք պոկվող կեղևը և թողեք, որ սառչի։" }
+  - title: { en: "Grind", hy: "Մանրացում" }
+    text: { en: "Finely grind the hazelnuts with 50 g of the brown sugar.", hy: "Պնդուկը 50 գ դարչնագույն շաքարի հետ նուրբ մանրացրեք։" }
+  - title: { en: "Dry ingredients", hy: "Չոր բաղադրիչներ" }
+    text: { en: "Whisk together the flour, baking powder, salt and cinnamon.", hy: "Մի ամանում խառնեք ալյուրը, փխրեցուցիչը, աղը և դարչինը։" }
+  - title: { en: "Butter and sugar", hy: "Կարագ և շաքար" }
+    text: { en: "Beat the softened butter with the remaining 50 g brown sugar for about 3 minutes.", hy: "Փափկացրած կարագը մնացած 50 գ դարչնագույն շաքարի հետ հարեք մոտ 3 րոպե։" }
+  - title: { en: "Hazelnuts, egg and vanilla", hy: "Պնդուկ, ձու և վանիլ" }
+    text: { en: "Mix in the ground hazelnuts, then the egg and vanilla.", hy: "Ավելացրեք աղացած պնդուկը և խառնեք, ապա ավելացրեք ձուն ու վանիլը։" }
+  - title: { en: "Flour", hy: "Ալյուր" }
+    text: { en: "On low speed, add the dry ingredients and mix only until combined.", hy: "Ցածր արագությամբ ավելացրեք չոր բաղադրիչները և խառնեք միայն այնքան, մինչև միանան։" }
+  - title: { en: "Chill", hy: "Սառնարան" }
+    text: { en: "Divide the dough into 2 flattened discs and refrigerate for at least 2 hours.", hy: "Խմորը բաժանեք 2 մասի, ձևավորեք տափակ սկավառակներ և դրեք սառնարան առնվազն 2 ժամով։" }
+  - title: { en: "Roll", hy: "Բացում" }
+    text: { en: "Roll out the dough to about 4 mm thick.", hy: "Խմորը բացեք մոտ 4 մմ հաստությամբ։" }
+  - title: { en: "Cut", hy: "Կտրում" }
+    text: { en: "Cut out cookies with a scalloped cutter about 4.5 cm across. Cut a heart out of the centre of half of them: these will be the windowed tops.", hy: "Կտրեք թխվածքաբլիթները մոտ 4,5 սմ տրամագծով ատամնավոր եզրերով կտրիչով։ Դրանց կեսի մեջտեղից կտրեք սիրտ. դրանք կլինեն պատուհանով վերին կեսերը։" }
+  - title: { en: "Bake", hy: "Թխում" }
+    text: { en: "Bake at 175 °C for about 10–15 minutes, until the edges are lightly golden.", hy: "Թխեք 175 °C-ում մոտ 10–15 րոպե, մինչև եզրերը թեթևակի ոսկեգույն դառնան։" }
+  - title: { en: "Cool", hy: "Սառեցում" }
+    text: { en: "Let the cookies cool completely.", hy: "Թողեք, որ թխվածքաբլիթներն ամբողջովին սառչեն։" }
+  - title: { en: "Dust", hy: "Շաքարափոշի" }
+    text: { en: "Dust the windowed tops with powdered sugar before assembling.", hy: "Նախքան հավաքելը՝ պատուհանով վերին կեսերին ցանեք շաքարափոշի։" }
+  - title: { en: "Assemble", hy: "Հավաքում" }
+    text: { en: "Spread the cranberry–blueberry filling over the bottom cookies and sandwich them with the windowed tops.", hy: "Ստորին թխվածքաբլիթներին քսեք լոռամրգի և հապալասի միջուկը և վրան դրեք պատուհանով կեսերը։" }
+
+storage:
+  en: "Because of the fruit filling, keep the filled cookies in an airtight container in a cool place and enjoy them within 2–3 days: they soften as they stand. Unfilled cookies keep in an airtight container for up to a week, so you can fill them shortly before serving."
+  hy: "Մրգային միջուկի պատճառով միացված թխվածքաբլիթները պահեք հերմետիկ տարայում, զով տեղում, և կերեք 2–3 օրվա ընթացքում. ժամանակի ընթացքում դրանք փափկում են։ Առանց միջուկի թխվածքաբլիթները հերմետիկ տարայում պահվում են մինչև մեկ շաբաթ, ուստի կարելի է դրանք միացնել մատուցելուց քիչ առաջ։"
+
+allergens: [nuts, gluten, egg, milk]

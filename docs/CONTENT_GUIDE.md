@@ -26,7 +26,7 @@ Each sweet looks like this:
 {
   "id": "pistachio-amaretti",
   "demo": true,
-  "icon": "sweets/placeholder-1.svg",
+  "icon": "sweets/pistachio-amaretti.svg",
   "name": { "en": "Pistachio Amaretti", "hy": "Պիստակով ամարետի" }
 }
 ```
@@ -58,6 +58,10 @@ comments: `npm run export:comments -- --event nor-tari-2027`.
 
 ## 2. Replacing the eight sweet illustrations
 
+The current illustrations (`public/sweets/<sweet id>.svg`) were drawn from Marina's own cookie photos. They are
+made by a small script kept with the photos in the git-ignored `private/` folder
+(`private/icon-sources/make_icons.py`, `private/photos/PHOTO-MAP.txt`), so they can be redrawn the same way.
+
 1. Prepare square images with a **transparent background**: SVG (best), or PNG/WebP at
    512 × 512 px. Keep each file under about 60 KB. The sweet should fill most of the square, with
    a little space around it.
@@ -81,6 +85,18 @@ recipe has no photo) the recipe page. The layout never changes when you swap a p
 4. `npm run dev`, then open the recipe in both languages and on a narrow window.
 
 **Required:** `collection`, `order`, `title`, `description`, `ingredients`, `steps`.
+
+**Method not written yet?** Add `comingSoon: true` and leave out `ingredients` and `steps`. The page shows
+"Full recipe steps coming soon." (in both languages) in their place, and the recipe list marks the card
+"Coming soon". When the method is ready, add `ingredients` and `steps` and delete the `comingSoon` line.
+
+**Keeping a draft?** While `comingSoon: true` is set, `ingredients` and `steps` may hold an unpublished draft:
+they are not shown on the page and are left out of the recipe search. Mark anything still to be confirmed
+with `[[...]]` (for example `[[QUANTITY TO BE CONFIRMED]] butter`): the build refuses to publish a recipe
+(without `comingSoon`) that still contains such a marker.
+
+**Ingredient groups:** for a recipe with several parts (a dough and a filling, or three doughs), put a
+small title line before each group: `- { heading: true, en: "Filling", hy: "Միջուկ" }`.
 **Optional:** everything else. If a field is missing, its section is simply not shown.
 
 ### Source attribution (`source`, `adaptation`)
@@ -101,6 +117,9 @@ Write what you know from your own baking (how long they keep, tin or fridge, fre
 are not sure, leave it out rather than guessing.
 
 ### Nutrition estimates (`nutrition`)
+*Currently no recipe has a `nutrition` field, so no nutrition panel is shown. Add one only with
+calculated numbers.*
+
 The page always labels these as **estimates**. Only include numbers you have calculated:
 
 1. Weigh every ingredient of the final recipe in grams.
@@ -152,8 +171,9 @@ that is fine for an estimate.
 - **All Armenian interface text is a draft for Marina's approval.** Three messages were added during
   Stage 2 and also need checking: `votingClosed`, `rateLimited` and `submitErrorServer` in
   `src/i18n/ui.ts`. The wording of `multiNote` was corrected ("can add up to more than 100%").
-  The homepage greeting `homeGreeting` ("Happy New Year!", draft Armenian «Շնորհավոր Ամանոր») was
-  added later and also needs checking.
+  The homepage greeting `homeGreeting` is "Happy New Year!" / «Շնորհավոր Նոր Տարի!» (Armenian chosen by Marina).
+- Added with the real content (also drafts to check): `recipeComingSoon`, `recipeComingSoonText` and
+  `recipeComingSoonTag` in `src/i18n/ui.ts`, plus all recipe text and the sweet names in `awards.json`.
 - Use polite forms of address (no informal "you").
 
 ---

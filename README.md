@@ -1,13 +1,14 @@
 # Marina's Baking Corner
 
-A small two-language (English / Armenian) baking website: the **Recipe Treasury** and the
+A small two-language (English / Armenian) baking website: the **Recipe Book** and the
 **Nor Tari Cookie Awards** voting page. The site is plain static pages (Astro) for free hosting on
 GitHub Pages; votes and private comments go to a small free Cloudflare Worker with a D1 database.
 
 **Website:** https://MS-98.github.io/MarinasBakingCorner/ (printed on the QR codes, so it must not change)
 
-**Status:** preliminary version. The sweets and recipes are still placeholders (a "Demo" banner shows
-this), and the voting page says "Voting isn't open yet" until voting is opened (`docs/DEPLOYMENT.md`, section 3).
+**Status:** the eight real Nor Tari sweets, their illustrations and all eight full recipes are in
+(English and Armenian). The voting
+page says "Voting isn't open yet" until voting is opened (`docs/DEPLOYMENT.md`, section 3).
 
 > **This folder, `~/MarinasBakingCorner-site`, is the one to work in.** Make every recipe, photo,
 > illustration, translation and fix here, then commit and `git push`: that updates the live site.

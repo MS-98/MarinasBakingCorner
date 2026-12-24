@@ -12,7 +12,7 @@ export function href(lang: Lang, path = ''): string {
   return `${base}${lang}/${withSlash}`;
 }
 
-/** Path to a file in /public, e.g. "sweets/placeholder-1.svg". */
+/** Path to a file in /public, e.g. "sweets/biscotti.svg". */
 export function asset(path: string): string {
   return `${base}${path.replace(/^\/+/, '')}`;
 }

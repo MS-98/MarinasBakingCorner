@@ -3,8 +3,7 @@
   "sweets": [
     {
       "id": "pistachio-amaretti",
-      "demo": true,
-      "icon": "sweets/placeholder-1.svg",
+      "icon": "sweets/pistachio-amaretti.svg",
       "name": {
         "en": "Pistachio Amaretti",
         "hy": "Պիստակով ամարետի"
@@ -12,8 +11,7 @@
     },
     {
       "id": "basler-brunsli",
-      "demo": true,
-      "icon": "sweets/placeholder-2.svg",
+      "icon": "sweets/basler-brunsli.svg",
       "name": {
         "en": "Basler Brunsli",
         "hy": "Բազելյան բրունսլի"
@@ -21,8 +19,7 @@
     },
     {
       "id": "linzer",
-      "demo": true,
-      "icon": "sweets/placeholder-3.svg",
+      "icon": "sweets/linzer.svg",
       "name": {
         "en": "Linzers",
         "hy": "Լինցեր"
@@ -30,17 +27,15 @@
     },
     {
       "id": "checkerboard",
-      "demo": true,
-      "icon": "sweets/placeholder-4.svg",
+      "icon": "sweets/checkerboard.svg",
       "name": {
-        "en": "Checkerboard",
+        "en": "Checkerboard Cookies",
         "hy": "Շախմատաձև թխվածքաբլիթ"
       }
     },
     {
       "id": "florentines",
-      "demo": true,
-      "icon": "sweets/placeholder-5.svg",
+      "icon": "sweets/florentines.svg",
       "name": {
         "en": "Florentines",
         "hy": "Ֆլորենտինա"
@@ -48,8 +43,7 @@
     },
     {
       "id": "gingerbread",
-      "demo": true,
-      "icon": "sweets/placeholder-6.svg",
+      "icon": "sweets/gingerbread.svg",
       "name": {
         "en": "Gingerbread",
         "hy": "Կոճապղպեղով թխվածքաբլիթ"
@@ -57,20 +51,18 @@
     },
     {
       "id": "biscotti",
-      "demo": true,
-      "icon": "sweets/placeholder-7.svg",
+      "icon": "sweets/biscotti.svg",
       "name": {
         "en": "Biscotti",
         "hy": "Բիսկոտի"
       }
     },
     {
-      "id": "meltaways",
-      "demo": true,
-      "icon": "sweets/placeholder-8.svg",
+      "id": "marshmallows",
+      "icon": "sweets/marshmallows.svg",
       "name": {
-        "en": "Meltaways",
-        "hy": "Հալվող գնդիկներ"
+        "en": "Marshmallows",
+        "hy": "Մարշմելոու"
       }
     }
   ],

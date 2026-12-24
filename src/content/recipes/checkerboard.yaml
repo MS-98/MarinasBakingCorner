@@ -1,23 +1,63 @@
-# DEMO RECIPE: placeholder text only. Replace with the tested recipe.
-demo: true
 collection: nor-tari-2027
 order: 4
 sweetId: checkerboard
-title: { en: "Checkerboard", hy: "Շախմատաձև թխվածքաբլիթ" }
-description: { en: "Demo description. A short introduction to checkerboard will go here once the recipe is tested and written up.", hy: "Ցուցադրական նկարագրություն։ Այստեղ կլինի կարճ ներածություն՝ բաղադրատոմսը փորձելուց հետո։" }
+
+title: { en: "Checkerboard Cookies", hy: "Շախմատաձև թխվածքաբլիթ" }
+description:
+  en: "Buttery shortbread squares in two checkerboards: vanilla with chocolate, and vanilla with raspberry. They take a little patience to assemble, but the pattern is always a delight."
+  hy: "Կարագով փխրուն քառակուսիներ՝ երկու տեսակի շախմատաձև նախշով՝ վանիլ և շոկոլադ, վանիլ և ազնվամորի։ Հավաքելը մի քիչ համբերություն է պահանջում, բայց նախշը միշտ ուրախացնում է։"
+
+yield: { en: "About 60 cookies", hy: "Մոտ 60 թխվածքաբլիթ" }
+bakeMinutes: "12–13"
+
+# The source is a recipe saved from NYT Cooking (a PDF, no public link), so it is named here instead of in `source`.
+adaptation:
+  en: "Based on Sue Li's Neapolitan Checkerboard Cookies (New York Times Cooking). The original puts three flavors in every cookie; I made two-flavor checkerboards instead, vanilla–chocolate and vanilla–raspberry, using freeze-dried raspberries in place of strawberries. The quantities and method are otherwise the same."
+  hy: "Հիմքում Սյու Լիի «Նեապոլիտանական շախմատաձև թխվածքաբլիթներ» բաղադրատոմսն է (New York Times Cooking)։ Բնօրինակում յուրաքանչյուր թխվածքաբլիթում երեք համ կա, իսկ ես պատրաստել եմ երկու համով տարբերակներ՝ վանիլ–շոկոլադ և վանիլ–ազնվամորի, ելակի փոխարեն օգտագործելով սառեցմամբ չորացրած ազնվամորի։ Մնացած քանակներն ու եղանակը նույնն են։"
+
 ingredients:
-  - { en: "First ingredient (placeholder)", hy: "Առաջին բաղադրիչ (ժամանակավոր)" }
-  - { en: "Second ingredient (placeholder)", hy: "Երկրորդ բաղադրիչ (ժամանակավոր)" }
-  - { en: "A longer placeholder ingredient line, to show how text wraps on a narrow phone screen", hy: "Ավելի երկար ժամանակավոր տող՝ ցույց տալու համար, թե ինչպես է տեքստը տեղավորվում հեռախոսի նեղ էկրանին" }
-  - { en: "Fourth ingredient (placeholder)", hy: "Չորրորդ բաղադրիչ (ժամանակավոր)" }
+  - { heading: true, en: "Vanilla dough", hy: "Վանիլային խմոր" }
+  - { en: "192 g plain flour", hy: "192 գ ալյուր" }
+  - { en: "½ teaspoon kosher salt (or ¼ teaspoon fine salt)", hy: "½ թեյի գդալ խոշոր աղ (կամ ¼ թեյի գդալ մանր աղ)" }
+  - { en: "112 g unsalted butter, at room temperature", hy: "112 գ չաղած կարագ, սենյակային ջերմաստիճանի" }
+  - { en: "100 g sugar", hy: "100 գ շաքարավազ" }
+  - { en: "1 egg yolk (keep the white)", hy: "1 ձվի դեղնուց (սպիտակուցը պահեք)" }
+  - { en: "2 teaspoons vanilla extract", hy: "2 թեյի գդալ վանիլի էքստրակտ" }
+  - { heading: true, en: "Raspberry dough", hy: "Ազնվամորու խմոր" }
+  - { en: "34 g freeze-dried raspberries", hy: "34 գ սառեցմամբ չորացրած ազնվամորի" }
+  - { en: "160 g plain flour", hy: "160 գ ալյուր" }
+  - { en: "½ teaspoon kosher salt (or ¼ teaspoon fine salt)", hy: "½ թեյի գդալ խոշոր աղ (կամ ¼ թեյի գդալ մանր աղ)" }
+  - { en: "112 g unsalted butter, at room temperature", hy: "112 գ չաղած կարագ, սենյակային ջերմաստիճանի" }
+  - { en: "100 g sugar", hy: "100 գ շաքարավազ" }
+  - { en: "1 egg yolk (keep the white)", hy: "1 ձվի դեղնուց (սպիտակուցը պահեք)" }
+  - { heading: true, en: "Chocolate dough", hy: "Շոկոլադե խմոր" }
+  - { en: "160 g plain flour", hy: "160 գ ալյուր" }
+  - { en: "23 g cocoa powder", hy: "23 գ կակաոյի փոշի" }
+  - { en: "½ teaspoon kosher salt (or ¼ teaspoon fine salt)", hy: "½ թեյի գդալ խոշոր աղ (կամ ¼ թեյի գդալ մանր աղ)" }
+  - { en: "112 g unsalted butter, at room temperature", hy: "112 գ չաղած կարագ, սենյակային ջերմաստիճանի" }
+  - { en: "100 g sugar", hy: "100 գ շաքարավազ" }
+  - { en: "1 egg yolk (keep the white)", hy: "1 ձվի դեղնուց (սպիտակուցը պահեք)" }
+  - { heading: true, en: "To stick the strips together", hy: "Շերտերը կպցնելու համար" }
+  - { en: "The 3 saved egg whites, whisked with 1 tablespoon water", hy: "Պահած 3 ձվի սպիտակուցը՝ հարած 1 ճաշի գդալ ջրի հետ" }
+
 steps:
-  - title: { en: "Placeholder step", hy: "Ժամանակավոր քայլ" }
-    text: { en: "This demo text shows how an instruction looks on the page.", hy: "Այս ցուցադրական տեքստը ցույց է տալիս, թե ինչպես է քայլը երևում էջում։" }
-  - title: { en: "Another step", hy: "Հաջորդ քայլ" }
-    text: { en: "A longer placeholder instruction, so you can see how a step wraps across several lines on a phone. The tested method will replace it.", hy: "Ավելի երկար ժամանակավոր նկարագրություն, որպեսզի երևա, թե ինչպես է քայլը տեղավորվում մի քանի տողում։ Այն կփոխարինվի փորձված եղանակով։" }
-  - text: { en: "A step without a short title, which is also allowed.", hy: "Քայլ առանց վերնագրի, ինչը նույնպես թույլատրելի է։" }
-  - title: { en: "Final step", hy: "Վերջին քայլ" }
-    text: { en: "Placeholder text for the last step.", hy: "Վերջին քայլի ժամանակավոր տեքստը։" }
-nutrition:
-  per: { en: "per piece", hy: "մեկ հատի համար" }
-  # Numbers are left out until they are estimated from the final recipe.
+  - title: { en: "Vanilla dough", hy: "Վանիլային խմոր" }
+    text: { en: "Whisk the flour and salt. In a stand mixer with the paddle, beat the butter and sugar on medium speed until pale, about 2 minutes. Add the yolk and vanilla and mix for 30 seconds. Add the flour mixture and mix on low until it looks like coarse, pea-size crumbs. Tip it onto a sheet of cling film.", hy: "Խառնեք ալյուրն ու աղը։ Միքսերով, միջին արագությամբ, հարեք կարագն ու շաքարավազը, մինչև բացագունի՝ մոտ 2 րոպե։ Ավելացրեք դեղնուցն ու վանիլը և խառնեք 30 վայրկյան։ Ավելացրեք ալյուրի խառնուրդը և ցածր արագությամբ խառնեք, մինչև նմանվի ոլոռի չափ խոշոր փշրանքների։ Լցրեք սննդային թաղանթի վրա։" }
+  - title: { en: "Raspberry dough", hy: "Ազնվամորու խմոր" }
+    text: { en: "Grind the freeze-dried raspberries to a powder in a food processor and whisk them with the flour and salt. Then make the dough the same way as the vanilla one (without vanilla).", hy: "Սառեցմամբ չորացրած ազնվամորին կոմբայնում աղացեք փոշու և խառնեք ալյուրի ու աղի հետ։ Այնուհետև խմորը պատրաստեք վանիլայինի նման (առանց վանիլի)։" }
+  - title: { en: "Chocolate dough", hy: "Շոկոլադե խմոր" }
+    text: { en: "Whisk the flour, cocoa and salt, then make the dough the same way.", hy: "Խառնեք ալյուրը, կակաոն և աղը, ապա խմորը պատրաստեք նույն կերպ։" }
+  - title: { en: "Roll and cut", hy: "Բացում և կտրում" }
+    text: { en: "Pat each dough into a rough 13 × 25 cm rectangle, wrap it in cling film and roll it 1.3 cm thick. Trim the edges and cut each rectangle lengthwise into 9 strips, 1.3 cm wide. Keep the strips in the fridge while you work.", hy: "Յուրաքանչյուր խմորից ձեռքով ձևավորեք մոտ 13 × 25 սմ ուղղանկյուն, փաթաթեք թաղանթով և գրտնակով բացեք 1,3 սմ հաստությամբ։ Եզրերը հարթեցրեք և ուղղանկյունը երկայնքով կտրեք 9 շերտի՝ 1,3 սմ լայնությամբ։ Աշխատելու ընթացքում շերտերը պահեք սառնարանում։" }
+  - title: { en: "Assemble", hy: "Հավաքում" }
+    text: { en: "Build each log from 9 strips in a 3 × 3 square, alternating vanilla with chocolate (or vanilla with raspberry) so that no two strips of the same color touch. Brush egg white between the strips and press gently so they stick. Wrap the logs and chill them overnight.", hy: "Յուրաքանչյուր ձող հավաքեք 9 շերտից՝ 3 × 3 քառակուսու տեսքով, վանիլայինը հերթագայելով շոկոլադեի (կամ ազնվամորու) հետ, որպեսզի նույն գույնի շերտերն իրար չդիպչեն։ Շերտերի միջև քսեք ձվի սպիտակուց և թեթևակի սեղմեք, որ կպչեն։ Ձողերը փաթաթեք և ամբողջ գիշեր պահեք սառնարանում։" }
+  - title: { en: "Bake", hy: "Թխում" }
+    text: { en: "Heat the oven to 175 °C and line 2 trays with baking paper. Trim the ends of each log and slice it into 8 mm squares. Bake them 2.5 cm apart for 12–13 minutes, until the edges are lightly golden, turning the trays halfway.", hy: "Ջեռոցը տաքացրեք մինչև 175 °C և 2 սկուտեղի վրա փռեք թխելու թուղթ։ Ձողերի ծայրերը հարթեցրեք և կտրեք 8 մմ հաստությամբ քառակուսիների։ Շարեք իրարից 2,5 սմ հեռավորությամբ և թխեք 12–13 րոպե, մինչև եզրերը թեթևակի ոսկեգույն դառնան։ Կեսից սկուտեղները շրջեք։" }
+  - title: { en: "Cool", hy: "Սառեցում" }
+    text: { en: "Leave them on the trays for 5 minutes, then let them cool completely on a wire rack.", hy: "Թողեք սկուտեղի վրա 5 րոպե, ապա ամբողջովին սառեցրեք ցանցի վրա։" }
+
+storage:
+  en: "Keep in an airtight container for up to 1 week. The assembled logs can be frozen for up to 3 months; thaw them in the fridge before slicing."
+  hy: "Պահեք հերմետիկ տուփում մինչև 1 շաբաթ։ Հավաքված ձողերը կարելի է սառեցնել մինչև 3 ամիս. կտրելուց առաջ թողեք, որ հալվեն սառնարանում։"
+
+allergens: [gluten, egg, milk]

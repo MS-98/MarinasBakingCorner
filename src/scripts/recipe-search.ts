@@ -1,4 +1,4 @@
-// Recipe Treasury list: instant search and collection filter.
+// Recipe Book list: instant search and collection filter.
 // Without JavaScript the full list is shown.
 const root = document.querySelector<HTMLElement>('[data-recipe-list]');
 

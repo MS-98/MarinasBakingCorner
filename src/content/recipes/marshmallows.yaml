@@ -1,0 +1,51 @@
+collection: nor-tari-2027
+order: 8
+sweetId: marshmallows
+
+title: { en: "Marshmallows", hy: "Մարշմելոու" }
+description:
+  en: "Light, pillowy vanilla marshmallows, cut into little cubes and rolled in a snowy mix of cornstarch and powdered sugar."
+  hy: "Թեթև, բամբակի պես փափուկ վանիլային մարշմելոու՝ կտրատված փոքրիկ խորանարդիկներով և թաթախված օսլայի ու շաքարափոշու ձյունաճերմակ խառնուրդում։"
+
+yield: { en: "64 cubes (2.5 cm)", hy: "64 խորանարդիկ (2,5 սմ)" }
+prepMinutes: 40
+
+source: { name: "The Flavor Bender (Dini Kodippili)", url: "https://www.theflavorbender.com/how-to-make-marshmallows-tips-and-tricks-for-homemade-marshmallows/" }
+adaptation:
+  en: "I followed the recipe exactly."
+  hy: "Ճշգրիտ հետևել եմ բաղադրատոմսին։"
+
+ingredients:
+  - { heading: true, en: "Marshmallow", hy: "Մարշմելոու" }
+  - { en: "18 g powdered gelatin", hy: "18 գ ժելատինի փոշի" }
+  - { en: "120 ml water, to soak the gelatin", hy: "120 մլ ջուր՝ ժելատինը թրջելու համար" }
+  - { en: "400 g white sugar", hy: "400 գ սպիտակ շաքարավազ" }
+  - { en: "100 g honey, agave or corn syrup", hy: "100 գ մեղր, ագավայի կամ եգիպտացորենի օշարակ" }
+  - { en: "120 ml water, for the syrup", hy: "120 մլ ջուր՝ օշարակի համար" }
+  - { en: "½ teaspoon white vinegar", hy: "½ թեյի գդալ սպիտակ քացախ" }
+  - { en: "A pinch of salt (about ¼ teaspoon)", hy: "Մի պտղունց աղ (մոտ ¼ թեյի գդալ)" }
+  - { en: "2 teaspoons vanilla extract", hy: "2 թեյի գդալ վանիլի էքստրակտ" }
+  - { en: "A little butter, for the pan", hy: "Մի քիչ կարագ՝ կաղապարը քսելու համար" }
+  - { heading: true, en: "Dusting powder", hy: "Ցանելու խառնուրդ" }
+  - { en: "120 g cornstarch, sifted", hy: "120 գ եգիպտացորենի օսլա, մաղած" }
+  - { en: "60 g powdered sugar, sifted", hy: "60 գ շաքարափոշի, մաղած" }
+
+steps:
+  - title: { en: "Soak the gelatin", hy: "Ժելատին" }
+    text: { en: "Pour the 120 ml water into the mixer bowl, sprinkle the gelatin over it, stir and leave for at least 10 minutes.", hy: "120 մլ ջուրը լցրեք միքսերի ամանի մեջ, վրան ցանեք ժելատինը, խառնեք և թողեք առնվազն 10 րոպե։" }
+  - title: { en: "Prepare", hy: "Նախապատրաստում" }
+    text: { en: "Grease a 23 × 23 cm (9 × 9 inch) pan with a thin layer of butter. Mix the cornstarch and powdered sugar for dusting.", hy: "23 × 23 սմ կաղապարին քսեք կարագի բարակ շերտ։ Խառնեք օսլան ու շաքարափոշին՝ ցանելու համար։" }
+  - title: { en: "Syrup", hy: "Օշարակ" }
+    text: { en: "Put the sugar, water, vinegar and honey in a saucepan and stir gently, just until the sugar is moistened. Heat until simmering, swirling the pan. When it boils, cover with a lid, lower the heat and simmer for 2 minutes, so the steam washes any sugar crystals down the sides.", hy: "Կաթսայի մեջ լցրեք շաքարավազը, ջուրը, քացախը և մեղրը և զգուշորեն խառնեք, որ շաքարը թրջվի։ Տաքացրեք մինչև եռալը՝ կաթսան թեթևակի պտտելով։ Երբ եռա, ծածկեք կափարիչով, կրակն իջեցրեք և թողեք 2 րոպե, որ գոլորշին լվանա պատերին մնացած շաքարի բյուրեղները։" }
+  - title: { en: "Cook to temperature", hy: "Ճիշտ ջերմաստիճան" }
+    text: { en: "Uncover and keep cooking, swirling the pan instead of stirring, until the syrup reaches 116–118 °C (about 117 °C suits most kitchens). Take it off the heat and let the bubbles settle.", hy: "Բացեք կափարիչը և շարունակեք եփել՝ կաթսան պտտելով, առանց խառնելու, մինչև օշարակը հասնի 116–118 °C-ի (սովորական խոհանոցի համար հարմար է մոտ 117 °C)։ Հանեք կրակից և թողեք, որ պղպջակները նստեն։" }
+  - title: { en: "Whip", hy: "Հարում" }
+    text: { en: "Whisk the gelatin for a few seconds on medium speed and add the salt. With the mixer running, pour the hot syrup in slowly, down the side of the bowl. Then whisk on high for 5–6 minutes, until white, thick, glossy and about three times bigger. Add the vanilla and whisk 1–2 minutes more, while the bowl is still warm.", hy: "Ժելատինը մի քանի վայրկյան հարեք միջին արագությամբ և ավելացրեք աղը։ Միքսերն աշխատեցնելով՝ տաք օշարակը դանդաղ լցրեք ամանի պատի երկայնքով։ Ապա հարեք բարձր արագությամբ 5–6 րոպե, մինչև խառնուրդը սպիտակի, թանձրանա, փայլի և մոտ երեք անգամ մեծանա։ Ավելացրեք վանիլը և հարեք ևս 1–2 րոպե, քանի դեռ ամանը տաք է։" }
+  - title: { en: "Set", hy: "Պնդացում" }
+    text: { en: "Spread the mixture evenly in the pan, sift plenty of dusting powder over the top and leave it at room temperature for at least 6 hours to set. Do not put it in the fridge.", hy: "Խառնուրդը հավասարաչափ տարածեք կաղապարում, վրան առատորեն մաղեք ցանելու խառնուրդը և թողեք սենյակային ջերմաստիճանում առնվազն 6 ժամ, որ պնդանա։ Սառնարանում մի դրեք։" }
+  - title: { en: "Cut", hy: "Կտրատում" }
+    text: { en: "Turn the block out onto a dusted board and cut it into 8 × 8 squares with a lightly greased sharp knife, wiping it often. Toss the cubes in the dusting powder.", hy: "Զանգվածը շրջեք ցանած տախտակի վրա և թեթևակի յուղած սուր դանակով կտրեք 8 × 8 քառակուսիների՝ դանակը հաճախ մաքրելով։ Խորանարդիկները թաթախեք ցանելու խառնուրդում։" }
+
+storage:
+  en: "Keep in an airtight container with a little extra dusting powder, at room temperature, not in the fridge. With as little air around them as possible, they keep for a long time."
+  hy: "Պահեք հերմետիկ տուփում՝ մի քիչ ցանելու խառնուրդ ավելացնելով, սենյակային ջերմաստիճանում, ոչ սառնարանում։ Որքան քիչ օդ լինի, այնքան երկար կպահվեն։"

@@ -184,28 +184,49 @@ const hasCards = Boolean(r.storage) || hasNutritionCard;
         )
       }
 
+      {
+        /* The written method is still being prepared: a calm note instead of empty sections. */
+        r.comingSoon && (
+          <section class="block" aria-labelledby="coming-soon-title">
+            <div class="coming-soon">
+              <Icon name="clock" />
+              <div>
+                <h2 id="coming-soon-title" class="coming-soon__title">{t.recipeComingSoon}</h2>
+                <p>{t.recipeComingSoonText}</p>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
       <!-- Ingredients: full width -->
-      <section class="block" aria-labelledby="ingredients-title">
-        <h2 id="ingredients-title" class="block__title">{t.ingredients}</h2>
-        <ul class="ingredients">
-          {r.ingredients.map((i) => <li>{i[lang]}</li>)}
-        </ul>
-      </section>
+      {
+        !r.comingSoon && r.ingredients.length > 0 && (
+          <section class="block" aria-labelledby="ingredients-title">
+            <h2 id="ingredients-title" class="block__title">{t.ingredients}</h2>
+            <ul class="ingredients">
+              {r.ingredients.map((i) => (i.heading ? <li class="ingredients__group">{i[lang]}</li> : <li>{i[lang]}</li>))}
+            </ul>
+          </section>
+        )
+      }
 
       <!-- Steps: full width, below ingredients -->
-      <section class="block" aria-labelledby="steps-title">
-        <h2 id="steps-title" class="block__title">{t.steps}</h2>
-        <ol class="steps">
-          {
-            r.steps.map((s) => (
-              <li>
-                {s.title && <strong>{s.title[lang]}. </strong>}
-                {s.text[lang]}
-              </li>
-            ))
-          }
-        </ol>
-      </section>
+      {
+        !r.comingSoon && r.steps.length > 0 && (
+          <section class="block" aria-labelledby="steps-title">
+            <h2 id="steps-title" class="block__title">{t.steps}</h2>
+            <ol class="steps">
+              {r.steps.map((s) => (
+                <li>
+                  {s.title && <strong>{s.title[lang]}. </strong>}
+                  {s.text[lang]}
+                </li>
+              ))}
+            </ol>
+          </section>
+        )
+      }
 
       <!-- Storage and nutrition: after the steps -->
       {
@@ -613,6 +634,21 @@ const hasCards = Boolean(r.storage) || hasNutritionCard;
     background: var(--rose-600);
   }
 
+  .ingredients .ingredients__group {
+    margin-top: var(--s-3);
+    padding-left: 0;
+    color: var(--plum-text);
+    font-weight: 700;
+  }
+
+  .ingredients .ingredients__group:first-child {
+    margin-top: 0;
+  }
+
+  .ingredients .ingredients__group::before {
+    content: none;
+  }
+
   .steps {
     display: grid;
     gap: var(--s-4);
@@ -640,6 +676,40 @@ const hasCards = Boolean(r.storage) || hasNutritionCard;
 
   .steps strong {
     color: var(--ink);
+  }
+
+  .coming-soon {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-4);
+    padding: var(--s-5);
+    border: 1.5px dashed #d3c3e3;
+    border-radius: var(--radius);
+    background: var(--lavender-50);
+  }
+
+  .coming-soon :global(svg) {
+    width: 1.9rem;
+    height: 1.9rem;
+    flex: none;
+    margin-top: 0.15rem;
+    color: var(--rose-600);
+  }
+
+  .coming-soon > div {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .coming-soon__title {
+    margin-bottom: var(--s-1);
+    color: var(--plum-text);
+    font-size: var(--text-lg);
+    font-weight: 700;
+  }
+
+  .coming-soon p {
+    color: var(--ink-muted);
   }
 
   /* ---------- Storage & nutrition ---------- */

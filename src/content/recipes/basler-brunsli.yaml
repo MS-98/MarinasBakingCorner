@@ -1,23 +1,46 @@
-# DEMO RECIPE: placeholder text only. Replace with the tested recipe.
-demo: true
 collection: nor-tari-2027
 order: 2
 sweetId: basler-brunsli
+
 title: { en: "Basler Brunsli", hy: "Բազելյան բրունսլի" }
-description: { en: "Demo description. A short introduction to basler brunsli will go here once the recipe is tested and written up.", hy: "Ցուցադրական նկարագրություն։ Այստեղ կլինի կարճ ներածություն՝ բաղադրատոմսը փորձելուց հետո։" }
-yield: { en: "Yield to be added", hy: "Քանակը կավելացվի" }
-prepMinutes: "—"
-bakeMinutes: "—"
+description:
+  en: "Swiss Christmas stars made from ground almonds and dark chocolate, with a thin crisp crust, a dense chewy center and a hint of cinnamon."
+  hy: "Շվեյցարական սուրբծննդյան աստղիկներ՝ աղացած նուշով և մուգ շոկոլադով, բարակ փխրուն կեղևով, խիտ ու փափուկ միջուկով և դարչինի նուրբ համով։"
+
+yield: { en: "About 30 cookies", hy: "Մոտ 30 թխվածքաբլիթ" }
+prepMinutes: 40
+bakeMinutes: "4–6"
+
+source: { name: "Swissmilk", url: "https://www.swissmilk.ch/de/rezepte-kochideen/rezepte/LM201112_34/brunsli/" }
+adaptation:
+  en: "I followed the recipe exactly, using 80% dark chocolate."
+  hy: "Ճշգրիտ հետևել եմ բաղադրատոմսին՝ օգտագործելով 80% մուգ շոկոլադ։"
+
 ingredients:
-  - { en: "First ingredient (placeholder)", hy: "Առաջին բաղադրիչ (ժամանակավոր)" }
-  - { en: "Second ingredient (placeholder)", hy: "Երկրորդ բաղադրիչ (ժամանակավոր)" }
-  - { en: "A longer placeholder ingredient line, to show how text wraps on a narrow phone screen", hy: "Ավելի երկար ժամանակավոր տող՝ ցույց տալու համար, թե ինչպես է տեքստը տեղավորվում հեռախոսի նեղ էկրանին" }
-  - { en: "Fourth ingredient (placeholder)", hy: "Չորրորդ բաղադրիչ (ժամանակավոր)" }
+  - { en: "250 g ground almonds", hy: "250 գ աղացած նուշ" }
+  - { en: "200 g sugar, plus extra for rolling out", hy: "200 գ շաքարավազ և մի քիչ էլ՝ խմորը բացելու համար" }
+  - { en: "A pinch of salt", hy: "Մի պտղունց աղ" }
+  - { en: "100 g dark chocolate (80%), grated", hy: "100 գ մուգ շոկոլադ (80%), քերած" }
+  - { en: "2 tablespoons flour", hy: "2 ճաշի գդալ ալյուր" }
+  - { en: "2 tablespoons cocoa powder", hy: "2 ճաշի գդալ կակաոյի փոշի" }
+  - { en: "A small pinch of ground cinnamon", hy: "Մի փոքր պտղունց աղացած դարչին" }
+  - { en: "2 egg whites, lightly beaten", hy: "2 ձվի սպիտակուց, թեթևակի հարած" }
+  - { en: "1–2 tablespoons kirsch (cherry brandy) or water", hy: "1–2 ճաշի գդալ կիրշ (բալի օղի) կամ ջուր" }
+
 steps:
-  - title: { en: "Placeholder step", hy: "Ժամանակավոր քայլ" }
-    text: { en: "This demo text shows how an instruction looks on the page.", hy: "Այս ցուցադրական տեքստը ցույց է տալիս, թե ինչպես է քայլը երևում էջում։" }
-  - title: { en: "Another step", hy: "Հաջորդ քայլ" }
-    text: { en: "A longer placeholder instruction, so you can see how a step wraps across several lines on a phone. The tested method will replace it.", hy: "Ավելի երկար ժամանակավոր նկարագրություն, որպեսզի երևա, թե ինչպես է քայլը տեղավորվում մի քանի տողում։ Այն կփոխարինվի փորձված եղանակով։" }
-  - text: { en: "A step without a short title, which is also allowed.", hy: "Քայլ առանց վերնագրի, ինչը նույնպես թույլատրելի է։" }
-  - title: { en: "Final step", hy: "Վերջին քայլ" }
-    text: { en: "Placeholder text for the last step.", hy: "Վերջին քայլի ժամանակավոր տեքստը։" }
+  - title: { en: "Dough", hy: "Խմոր" }
+    text: { en: "Mix the almonds, sugar, salt, grated chocolate, flour, cocoa and cinnamon in a bowl and make a well in the middle. Add the egg whites and the kirsch (or water) and bring everything together into a dough without kneading. Wrap and chill for 1 hour.", hy: "Ամանի մեջ խառնեք նուշը, շաքարավազը, աղը, քերած շոկոլադը, ալյուրը, կակաոն և դարչինը, մեջտեղում փոս բացեք։ Ավելացրեք ձվի սպիտակուցները և կիրշը (կամ ջուրը) ու առանց հունցելու հավաքեք խմորը։ Փաթաթեք և 1 ժամ պահեք սառնարանում։" }
+  - title: { en: "Cut out", hy: "Կտրում" }
+    text: { en: "Roll the dough out in portions on a little sugar (or between two sheets of baking paper) to 1 cm thick. Cut out stars and place them on trays lined with baking paper.", hy: "Խմորը մաս-մաս բացեք շաքարավազ ցանած մակերեսին (կամ թխելու թղթի երկու թերթի միջև)՝ 1 սմ հաստությամբ։ Կտրեք աստղիկներ և շարեք թխելու թուղթ փռած սկուտեղներին։" }
+  - title: { en: "Dry", hy: "Չորացում" }
+    text: { en: "Leave the stars to dry at room temperature for at least 5 hours, or overnight.", hy: "Թողեք, որ աստղիկները չորանան սենյակային ջերմաստիճանում առնվազն 5 ժամ կամ ամբողջ գիշեր։" }
+  - title: { en: "Bake", hy: "Թխում" }
+    text: { en: "Heat the oven to 220 °C with the fan (or 240 °C top and bottom heat). Bake in the upper part of the oven for 4–6 minutes, and take them out while they are still soft and moist.", hy: "Ջեռոցը տաքացրեք մինչև 220 °C՝ օդափոխիչով (կամ 240 °C՝ վերևից և ներքևից տաքացմամբ)։ Թխեք ջեռոցի վերին մասում 4–6 րոպե և հանեք, քանի դեռ փափուկ ու խոնավ են։" }
+  - title: { en: "Cool", hy: "Սառեցում" }
+    text: { en: "Let them cool on the tray, then loosen them carefully with a spatula.", hy: "Թողեք, որ սառչեն սկուտեղի վրա, ապա զգուշորեն պոկեք թիակով։" }
+
+storage:
+  en: "Keep in an airtight tin for 2–3 weeks. They also freeze well for up to 3 months: take them out 30 minutes before serving."
+  hy: "Պահեք հերմետիկ մետաղյա տուփում 2–3 շաբաթ։ Կարելի է նաև սառեցնել մինչև 3 ամիս. մատուցելուց 30 րոպե առաջ հանեք սառցախցիկից։"
+
+allergens: [nuts, egg, gluten]
