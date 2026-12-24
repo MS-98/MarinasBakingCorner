@@ -24,32 +24,6 @@ const slots = awards.sweets.slice(0, 8);
       }
     </ul>
   </div>
-  <svg class="giftbox__bow" viewBox="0 0 100 86" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="bow-loop" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#f7b8cf" />
-        <stop offset="1" stop-color="#e687ad" />
-      </linearGradient>
-      <linearGradient id="bow-tail" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ea93b6" />
-        <stop offset="1" stop-color="#d1709a" />
-      </linearGradient>
-    </defs>
-    <!-- A classic gift-wrap bow in soft pink satin: two rounded loops, a little gathered knot and
-         two soft tails with notched ends. -->
-    <path d="M46.5 45C44 52 39.5 59 32 66.5l6.6-.2 2.9 5.9C46.4 64.6 50 56 51.5 46.5z" fill="url(#bow-tail)" />
-    <path d="M53.5 45c2.3 7.2 6.4 14 13.5 20.8l-6.5.5-2.4 6.1C53.6 64.6 50.4 56 48.8 46.5z" fill="url(#bow-tail)" />
-    <path d="M50 41C43.5 34 35 21.5 23.5 21 12.5 20.5 8.5 31 12.5 38.5 17 47 34.5 47.5 50 41z" fill="url(#bow-loop)" />
-    <path d="M50 41c6.5-7 15-19.5 26.5-20 11-.5 15 10 11 17.5C83 47 65.5 47.5 50 41z" fill="url(#bow-loop)" />
-    <!-- The inside of each loop, where the ribbon turns back towards the knot -->
-    <path d="M50 41c-5.5-4.6-13-10-20-10.4-5.6-.3-7.2 4.4-3.6 7.6C30.6 42 41 43 50 41zM50 41c5.5-4.6 13-10 20-10.4 5.6-.3 7.2 4.4 3.6 7.6C69.4 42 59 43 50 41z" fill="#c95d8b" opacity=".35" />
-    <!-- Soft folds along each loop -->
-    <path d="M47 39.5C39 34 30 27 22.5 26.5M53 39.5C61 34 70 27 77.5 26.5" fill="none" stroke="#d4729c" stroke-width="1.1" stroke-linecap="round" opacity=".55" />
-    <path d="M18 27.5c3-3 8-3.6 12.5-1.4M82 27.5c-3-3-8-3.6-12.5-1.4" fill="none" stroke="#fde4ee" stroke-width="1.6" stroke-linecap="round" opacity=".45" />
-    <!-- Knot -->
-    <path d="M44.8 36.2c2.4-2 8-2 10.4 0 1.5 2.4 1.5 6.7 0 9.1-2.4 2-8 2-10.4 0-1.5-2.4-1.5-6.7 0-9.1z" fill="#ea93b6" />
-    <path d="M47.6 37.2c-.6 2.4-.6 4.8 0 7.2M52.4 37.2c.6 2.4.6 4.8 0 7.2" fill="none" stroke="#cc6893" stroke-width=".9" stroke-linecap="round" opacity=".5" />
-  </svg>
 </figure>
 
 <style>
@@ -136,18 +110,5 @@ const slots = awards.sweets.slice(0, 8);
     width: 84%;
     height: auto;
     filter: drop-shadow(0 2px 2px rgb(30 4 20 / 0.35));
-  }
-
-  .giftbox__bow {
-    position: absolute;
-    /* The knot (centre of the bow) sits on the ribbon, 2.1rem from the box's right edge, whatever
-       the bow's size (the box starts 1.25rem below the top of the figure). */
-    --bow-w: clamp(4.2rem, 17vw, 5.4rem);
-    top: calc(3.1rem - var(--bow-w) * 0.42);
-    right: calc(2.1rem - var(--bow-w) / 2);
-    z-index: 1;
-    width: var(--bow-w);
-    transform: rotate(16deg);
-    filter: drop-shadow(0 1px 2px rgb(40 4 24 / 0.22));
   }
 </style>

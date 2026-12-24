@@ -283,3 +283,18 @@ async function expectNoHorizontalScroll(page: Page, name: string) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect.soft(overflow, `${name} scrolls sideways`).toBeLessThanOrEqual(0);
 }
+
+test('every page has the M favicon (SVG, PNG fallback, iPhone home-screen icon) and they load', async ({ page, request }) => {
+  for (const path of ['', 'en/', 'hy/', 'en/awards/', 'hy/results/', 'en/recipes/', 'hy/recipes/linzer/']) {
+    await page.goto(B + path);
+    const hrefs = await page.locator('link[rel="icon"], link[rel="apple-touch-icon"]').evaluateAll((ls) => ls.map((l) => (l as HTMLLinkElement).href));
+    expect(hrefs.map((h) => h.split('/').pop()), path).toEqual(['favicon-32.png', 'favicon.svg', 'apple-touch-icon.png']);
+    for (const h of hrefs) expect((await request.get(h)).status(), h).toBe(200);
+  }
+});
+
+test('the homepage gift box has no bow', async ({ page }) => {
+  await page.goto(`${B}en/`);
+  await expect(page.locator('.giftbox')).toBeVisible();
+  await expect(page.locator('.giftbox__bow')).toHaveCount(0);
+});

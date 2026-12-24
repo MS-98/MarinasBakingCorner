@@ -51,7 +51,9 @@ const csp = [
     <title>{fullTitle}</title>
     <meta name="description" content={description ?? t.homeDescription} />
     <meta name="theme-color" content={{ home: '#632344', vote: '#3e4fad', awards: '#343a80', recipes: '#4a2462' }[theme]} />
+    <link rel="icon" href={asset('favicon-32.png')} sizes="32x32" type="image/png" />
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={asset('apple-touch-icon.png')} />
     {
       path !== undefined &&
         languages.map((l) => <link rel="alternate" hreflang={l} href={new URL(href(l, path), Astro.site)} />)
